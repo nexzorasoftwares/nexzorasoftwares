@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { translations } from '@/i18n/translations';
 import { useLanguage } from '@/context/LanguageContext';
+import { resolveMediaUrl } from '@/lib/media';
 
 export const HeroSectorsStage: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -52,7 +53,7 @@ export const HeroSectorsStage: React.FC = () => {
       >
         <video
           ref={videoRef}
-          src="/videos/hero-showcase.mp4"
+          src={resolveMediaUrl('/videos/hero-showcase.mp4')}
           autoPlay
           loop
           muted
