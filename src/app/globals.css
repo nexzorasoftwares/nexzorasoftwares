@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    background-color: #080808;
+    color: #f5efe6;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0908;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2622;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b4139;
+}
+
+.emerald-satin-bg {
+  background-color: #04060e;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 68% 36%, rgba(1, 78, 252, 0.24), transparent 72%),
+    radial-gradient(ellipse 65% 36% at 28% 64%, rgba(0, 212, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 32% at 80% 72%, rgba(198, 2, 252, 0.14), transparent 72%),
+    linear-gradient(
+      180deg,
+      rgba(4, 6, 14, 0.96) 0%,
+      rgba(7, 14, 34, 0.55) 22%,
+      rgba(10, 20, 48, 0.42) 38%,
+      rgba(6, 10, 24, 0.68) 55%,
+      rgba(16, 12, 36, 0.42) 72%,
+      rgba(4, 6, 14, 0.95) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.ledger-paper-bg {
+  background-color: #faf7f2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(190, 178, 164, 0.24) 23px,
+    rgba(190, 178, 164, 0.24) 24px
+  );
+}
+
+.embossed-brand-text {
+  color: #0c0c0c;
+  text-shadow:
+    -1px -1px 1px rgba(255, 255, 255, 0.07),
+    1px 1px 2px rgba(0, 0, 0, 0.95);
+}
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.blueprint-glow {
+  animation: pulseSlow 7s ease-in-out infinite;
+}
