@@ -114,6 +114,9 @@ export const BlogFormWorkspace: React.FC<BlogFormWorkspaceProps> = ({
     try {
       const body = new FormData();
       body.append('file', file);
+      if (form.image.trim()) {
+        body.append('previousUrl', form.image.trim());
+      }
       const res = await fetch('/api/admin/upload', {
         method: 'POST',
         body,

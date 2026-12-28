@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedAdmin } from '@/lib/admin-auth';
+import { cleanupUnusedCmsImage } from '@/lib/cms-media-cleanup';
 import { getImageKitConfig } from '@/lib/imagekit';
 
 export async function POST(request: NextRequest) {
@@ -19,6 +20,7 @@ export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
     const file = formData.get('file');
+    const previousUrl = String(formData.get('previousUrl') ?? '').trim();
 
     if (!(file instanceof File)) {
       return NextResponse.json({ error: 'No image file provided.' }, { status: 400 });
@@ -62,9 +64,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const uploadedUrl = String(payload.url);
+    if (previousUrl && previousUrl !== uploadedUrl) {
+      await cleanupUnusedCmsImage(previousUrl);
+    }
+
     return NextResponse.json(
       {
-        url: String(payload.url),
+        url: uploadedUrl,
         fileId: String(payload.fileId ?? ''),
       },
       { status: 201 }
