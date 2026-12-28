@@ -36,10 +36,10 @@ function readEnvLocalOverrides(): Record<string, string> {
 export function getAdminCredentials() {
   const envLocal = readEnvLocalOverrides();
   return {
-    email: (envLocal.ADMIN_EMAIL || process.env.ADMIN_EMAIL || 'mdsoftware51068@gmail.com')
+    email: (envLocal.ADMIN_EMAIL || process.env.ADMIN_EMAIL || 'nexzorasoftwares@gmail.com')
       .trim()
       .toLowerCase(),
-    password: envLocal.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD || 'mdsoftware@202',
+    password: envLocal.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD || 'Md51068@202',
     secret:
       envLocal.ADMIN_SESSION_SECRET ||
       process.env.ADMIN_SESSION_SECRET ||

@@ -66,7 +66,7 @@ function AdminDashboardContent() {
 
   const [authChecking, setAuthChecking] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [loginEmail, setLoginEmail] = useState('mdsoftware51068@gmail.com');
+  const [loginEmail, setLoginEmail] = useState('nexzorasoftwares@gmail.com');
   const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
