@@ -120,8 +120,11 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
-  } catch {
-    return NextResponse.json({ error: 'Failed to publish blog.' }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Failed to publish blog.' },
+      { status: 400 }
+    );
   }
 }
 
@@ -210,8 +213,11 @@ export async function PATCH(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch {
-    return NextResponse.json({ error: 'Failed to update blog.' }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Failed to update blog.' },
+      { status: 400 }
+    );
   }
 }
 

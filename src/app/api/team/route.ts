@@ -74,9 +74,9 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
-  } catch {
+  } catch (err) {
     return NextResponse.json(
-      { error: 'Failed to add team member.' },
+      { error: err instanceof Error ? err.message : 'Failed to add team member.' },
       { status: 400 }
     );
   }
@@ -134,9 +134,9 @@ export async function PATCH(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch {
+  } catch (err) {
     return NextResponse.json(
-      { error: 'Failed to update team member.' },
+      { error: err instanceof Error ? err.message : 'Failed to update team member.' },
       { status: 400 }
     );
   }

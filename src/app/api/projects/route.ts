@@ -104,9 +104,9 @@ export async function POST(request: NextRequest) {
       },
       { status: 201 }
     );
-  } catch {
+  } catch (err) {
     return NextResponse.json(
-      { error: 'Failed to save project.' },
+      { error: err instanceof Error ? err.message : 'Failed to save project.' },
       { status: 400 }
     );
   }
@@ -200,9 +200,9 @@ export async function PATCH(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch {
+  } catch (err) {
     return NextResponse.json(
-      { error: 'Failed to update project.' },
+      { error: err instanceof Error ? err.message : 'Failed to update project.' },
       { status: 400 }
     );
   }

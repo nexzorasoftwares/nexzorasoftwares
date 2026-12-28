@@ -4,12 +4,13 @@ import { BLOG_POSTS as FALLBACK_BLOGS, BlogCategory, BlogListGroup, BlogPoint, B
 import { getSupabaseServerClient } from '@/lib/supabase';
 import {
   addDeletedKey,
+  assertVercelSupabaseWrite,
+  getLocalDataDir,
   readDeletedKeys,
   removeDeletedKey,
 } from '@/lib/local-json-store';
 
-const DATA_DIR = path.join(process.cwd(), '.data');
-const BLOGS_FILE = path.join(DATA_DIR, 'blogs.json');
+const BLOGS_FILE = path.join(getLocalDataDir(), 'blogs.json');
 const DELETED_BLOGS_FILE = 'deleted-blogs.json';
 
 interface SupabaseBlogRow {
@@ -77,7 +78,7 @@ async function readLocalCustomBlogs(): Promise<BlogPost[]> {
 }
 
 async function writeLocalCustomBlogs(list: BlogPost[]): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.mkdir(getLocalDataDir(), { recursive: true });
   await fs.writeFile(BLOGS_FILE, JSON.stringify(list, null, 2), 'utf8');
 }
 
@@ -126,6 +127,7 @@ export async function createBlog(
 ): Promise<{ blogs: BlogPost[]; storage: 'supabase' | 'local-fallback' }> {
   await removeDeletedKey(DELETED_BLOGS_FILE, post.id);
   const supabase = getSupabaseServerClient();
+  let lastError: { message?: string; code?: string } | null = null;
   if (supabase) {
     try {
       const { data, error } = await supabase
@@ -162,10 +164,13 @@ export async function createBlog(
         const all = await readAllBlogs();
         return { blogs: all, storage: 'supabase' };
       }
-    } catch {
-      // Fall through to local persistence
+      lastError = error;
+    } catch (err) {
+      lastError = { message: err instanceof Error ? err.message : 'Supabase insert failed' };
     }
   }
+
+  assertVercelSupabaseWrite('blogs', Boolean(supabase), lastError);
 
   const localCustom = await readLocalCustomBlogs();
   const updatedCustom = [post, ...localCustom.filter((b) => b.id !== post.id)];
@@ -178,32 +183,60 @@ export async function updateBlog(
   post: BlogPost
 ): Promise<{ blogs: BlogPost[]; storage: 'supabase' | 'local-fallback' }> {
   const supabase = getSupabaseServerClient();
+  let lastError: { message?: string; code?: string } | null = null;
   if (supabase) {
     try {
-      const { data, error } = await supabase
+      const rowFields = {
+        category: post.category,
+        category_it: post.categoryIt,
+        date_en: post.dateEn,
+        date_it: post.dateIt,
+        read_time: post.readTime,
+        author: post.author,
+        role: post.role,
+        image: post.image,
+        featured: Boolean(post.featured),
+        title_en: post.titleEn,
+        title_it: post.titleIt,
+        excerpt_en: post.excerptEn,
+        excerpt_it: post.excerptIt,
+        body_en: post.bodyEn,
+        body_it: post.bodyIt,
+        tags: post.tags,
+      };
+
+      const { data: updated, error: updateError } = await supabase
         .from('blogs')
-        .update({
-          category: post.category,
-          category_it: post.categoryIt,
-          date_en: post.dateEn,
-          date_it: post.dateIt,
-          read_time: post.readTime,
-          author: post.author,
-          role: post.role,
-          image: post.image,
-          featured: Boolean(post.featured),
-          title_en: post.titleEn,
-          title_it: post.titleIt,
-          excerpt_en: post.excerptEn,
-          excerpt_it: post.excerptIt,
-          body_en: post.bodyEn,
-          body_it: post.bodyIt,
-          tags: post.tags,
-        })
+        .update(rowFields)
         .eq('id', post.id)
         .select();
 
-      if (!error && Array.isArray(data) && data.length > 0) {
+      let saved = !updateError && Array.isArray(updated) && updated.length > 0;
+      lastError = updateError;
+
+      if (!updateError && !saved) {
+        const { data: upserted, error: upsertError } = await supabase
+          .from('blogs')
+          .upsert(
+            {
+              id: post.id,
+              ...rowFields,
+              points_en: post.pointsEn,
+              points_it: post.pointsIt,
+              lists_en: post.listsEn,
+              lists_it: post.listsIt,
+              conclusion_en: post.conclusionEn,
+              conclusion_it: post.conclusionIt,
+              sort_order: 0,
+            },
+            { onConflict: 'id' }
+          )
+          .select();
+        saved = !upsertError && Array.isArray(upserted) && upserted.length > 0;
+        lastError = upsertError;
+      }
+
+      if (saved) {
         const localCustom = await readLocalCustomBlogs();
         if (localCustom.some((b) => b.id === post.id)) {
           await writeLocalCustomBlogs(
@@ -213,10 +246,12 @@ export async function updateBlog(
         const all = await readAllBlogs();
         return { blogs: all, storage: 'supabase' };
       }
-    } catch {
-      // Fall through to local persistence
+    } catch (err) {
+      lastError = { message: err instanceof Error ? err.message : 'Supabase update failed' };
     }
   }
+
+  assertVercelSupabaseWrite('blogs', Boolean(supabase), lastError);
 
   const localCustom = await readLocalCustomBlogs();
   const updatedCustom = [post, ...localCustom.filter((b) => b.id !== post.id)];

@@ -4,12 +4,13 @@ import { projects as FALLBACK_PROJECTS, ProjectItem, SectorType } from '@/data/p
 import { getSupabaseServerClient } from '@/lib/supabase';
 import {
   addDeletedKey,
+  assertVercelSupabaseWrite,
+  getLocalDataDir,
   readDeletedKeys,
   removeDeletedKey,
 } from '@/lib/local-json-store';
 
-const DATA_DIR = path.join(process.cwd(), '.data');
-const PROJECTS_FILE = path.join(DATA_DIR, 'projects.json');
+const PROJECTS_FILE = path.join(getLocalDataDir(), 'projects.json');
 const DELETED_PROJECTS_FILE = 'deleted-projects.json';
 
 interface SupabaseProjectRow {
@@ -67,7 +68,7 @@ async function readLocalCustomProjects(): Promise<ProjectItem[]> {
 }
 
 async function writeLocalCustomProjects(list: ProjectItem[]): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.mkdir(getLocalDataDir(), { recursive: true });
   await fs.writeFile(PROJECTS_FILE, JSON.stringify(list, null, 2), 'utf8');
 }
 
@@ -116,6 +117,7 @@ export async function createProject(
 ): Promise<{ projects: ProjectItem[]; storage: 'supabase' | 'local-fallback' }> {
   await removeDeletedKey(DELETED_PROJECTS_FILE, project.slug);
   const supabase = getSupabaseServerClient();
+  let lastError: { message?: string; code?: string } | null = null;
   if (supabase) {
     try {
       const { data, error } = await supabase
@@ -146,10 +148,13 @@ export async function createProject(
         const all = await readAllProjects();
         return { projects: all, storage: 'supabase' };
       }
-    } catch {
-      // Fall through to local persistence
+      lastError = error;
+    } catch (err) {
+      lastError = { message: err instanceof Error ? err.message : 'Supabase insert failed' };
     }
   }
+
+  assertVercelSupabaseWrite('projects', Boolean(supabase), lastError);
 
   const localCustom = await readLocalCustomProjects();
   const updatedCustom = [
@@ -165,30 +170,55 @@ export async function updateProject(
   project: ProjectItem
 ): Promise<{ projects: ProjectItem[]; storage: 'supabase' | 'local-fallback' }> {
   const supabase = getSupabaseServerClient();
+  let lastError: { message?: string; code?: string } | null = null;
   if (supabase) {
     try {
-      const { data, error } = await supabase
+      const rowFields = {
+        code: project.code,
+        name: project.name,
+        tagline_en: project.taglineEn,
+        tagline_it: project.taglineIt,
+        sector: project.sector,
+        location: project.location,
+        year: project.year,
+        image: project.image,
+        project_url: project.projectUrl ?? '',
+        summary_en: project.summaryEn,
+        summary_it: project.summaryIt,
+        scope_en: project.scopeEn,
+        scope_it: project.scopeIt,
+        materials: project.materials,
+      };
+
+      const { data: updated, error: updateError } = await supabase
         .from('projects')
-        .update({
-          code: project.code,
-          name: project.name,
-          tagline_en: project.taglineEn,
-          tagline_it: project.taglineIt,
-          sector: project.sector,
-          location: project.location,
-          year: project.year,
-          image: project.image,
-          project_url: project.projectUrl ?? '',
-          summary_en: project.summaryEn,
-          summary_it: project.summaryIt,
-          scope_en: project.scopeEn,
-          scope_it: project.scopeIt,
-          materials: project.materials,
-        })
+        .update(rowFields)
         .eq('slug', project.slug)
         .select();
 
-      if (!error && Array.isArray(data) && data.length > 0) {
+      let saved = !updateError && Array.isArray(updated) && updated.length > 0;
+      lastError = updateError;
+
+      // Fallback projects from src/data/projects.ts may not exist in DB yet; upsert them on edit.
+      if (!updateError && !saved) {
+        const { data: upserted, error: upsertError } = await supabase
+          .from('projects')
+          .upsert(
+            {
+              slug: project.slug,
+              ...rowFields,
+              featured_home: Boolean(project.featuredHome),
+              artisan_regions: project.artisanRegions,
+              sort_order: 0,
+            },
+            { onConflict: 'slug' }
+          )
+          .select();
+        saved = !upsertError && Array.isArray(upserted) && upserted.length > 0;
+        lastError = upsertError;
+      }
+
+      if (saved) {
         const localCustom = await readLocalCustomProjects();
         if (localCustom.some((p) => p.slug === project.slug)) {
           await writeLocalCustomProjects(
@@ -198,10 +228,12 @@ export async function updateProject(
         const all = await readAllProjects();
         return { projects: all, storage: 'supabase' };
       }
-    } catch {
-      // Fall through to local persistence
+    } catch (err) {
+      lastError = { message: err instanceof Error ? err.message : 'Supabase update failed' };
     }
   }
+
+  assertVercelSupabaseWrite('projects', Boolean(supabase), lastError);
 
   const localCustom = await readLocalCustomProjects();
   const updatedCustom = [

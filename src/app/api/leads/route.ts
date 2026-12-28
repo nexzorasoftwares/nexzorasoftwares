@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import { getAuthenticatedAdmin } from '@/lib/admin-auth';
+import { getLocalDataDir } from '@/lib/local-json-store';
 
 export type LeadStatus = 'New' | 'In Review' | 'Contacted' | 'Converted';
 
@@ -18,8 +19,7 @@ export interface LeadRecord {
   createdAt: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), '.data');
-const LEADS_FILE = path.join(DATA_DIR, 'leads.json');
+const LEADS_FILE = path.join(getLocalDataDir(), 'leads.json');
 
 const SEED_LEADS: LeadRecord[] = [
   {
@@ -98,7 +98,7 @@ async function readLocalLeads(): Promise<LeadRecord[]> {
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) return parsed;
   } catch {
-    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.mkdir(getLocalDataDir(), { recursive: true });
     await fs.writeFile(LEADS_FILE, JSON.stringify(SEED_LEADS, null, 2), 'utf8');
     return SEED_LEADS;
   }
@@ -106,7 +106,7 @@ async function readLocalLeads(): Promise<LeadRecord[]> {
 }
 
 async function writeLocalLeads(leads: LeadRecord[]): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.mkdir(getLocalDataDir(), { recursive: true });
   await fs.writeFile(LEADS_FILE, JSON.stringify(leads, null, 2), 'utf8');
 }
 

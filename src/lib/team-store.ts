@@ -4,12 +4,13 @@ import { FALLBACK_TEAM, TeamMemberRecord } from '@/lib/cms';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import {
   addDeletedKey,
+  assertVercelSupabaseWrite,
+  getLocalDataDir,
   readDeletedKeys,
   removeDeletedKey,
 } from '@/lib/local-json-store';
 
-const DATA_DIR = path.join(process.cwd(), '.data');
-const TEAM_FILE = path.join(DATA_DIR, 'team.json');
+const TEAM_FILE = path.join(getLocalDataDir(), 'team.json');
 const DELETED_TEAM_FILE = 'deleted-team.json';
 
 interface SupabaseTeamRow {
@@ -45,7 +46,7 @@ async function readLocalCustomTeam(): Promise<TeamMemberRecord[]> {
 }
 
 async function writeLocalCustomTeam(list: TeamMemberRecord[]): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+  await fs.mkdir(getLocalDataDir(), { recursive: true });
   await fs.writeFile(TEAM_FILE, JSON.stringify(list, null, 2), 'utf8');
 }
 
@@ -94,6 +95,7 @@ export async function createTeamMember(
 ): Promise<{ team: TeamMemberRecord[]; storage: 'supabase' | 'local-fallback' }> {
   await removeDeletedKey(DELETED_TEAM_FILE, member.id);
   const supabase = getSupabaseServerClient();
+  let lastError: { message?: string; code?: string } | null = null;
   if (supabase) {
     try {
       const { data, error } = await supabase
@@ -113,10 +115,13 @@ export async function createTeamMember(
         const all = await readAllTeamMembers();
         return { team: all, storage: 'supabase' };
       }
-    } catch {
-      // Fall through to local persistence
+      lastError = error;
+    } catch (err) {
+      lastError = { message: err instanceof Error ? err.message : 'Supabase insert failed' };
     }
   }
+
+  assertVercelSupabaseWrite('team_members', Boolean(supabase), lastError);
 
   const localCustom = await readLocalCustomTeam();
   const updatedCustom = [member, ...localCustom.filter((m) => m.id !== member.id)];
@@ -129,19 +134,23 @@ export async function updateTeamMember(
   member: TeamMemberRecord
 ): Promise<{ team: TeamMemberRecord[]; storage: 'supabase' | 'local-fallback' }> {
   const supabase = getSupabaseServerClient();
+  let lastError: { message?: string; code?: string } | null = null;
   if (supabase) {
     try {
       const { data, error } = await supabase
         .from('team_members')
-        .update({
-          name: member.name,
-          role_en: member.roleEn,
-          role_it: member.roleIt,
-          group_name: member.groupName,
-          image: member.image,
-          sort_order: member.sortOrder,
-        })
-        .eq('id', member.id)
+        .upsert(
+          {
+            id: member.id,
+            name: member.name,
+            role_en: member.roleEn,
+            role_it: member.roleIt,
+            group_name: member.groupName,
+            image: member.image,
+            sort_order: member.sortOrder,
+          },
+          { onConflict: 'id' }
+        )
         .select();
 
       if (!error && Array.isArray(data) && data.length > 0) {
@@ -154,10 +163,13 @@ export async function updateTeamMember(
         const all = await readAllTeamMembers();
         return { team: all, storage: 'supabase' };
       }
-    } catch {
-      // Fall through to local persistence
+      lastError = error;
+    } catch (err) {
+      lastError = { message: err instanceof Error ? err.message : 'Supabase update failed' };
     }
   }
+
+  assertVercelSupabaseWrite('team_members', Boolean(supabase), lastError);
 
   const localCustom = await readLocalCustomTeam();
   const updatedCustom = [member, ...localCustom.filter((m) => m.id !== member.id)];
