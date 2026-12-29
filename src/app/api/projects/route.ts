@@ -7,7 +7,32 @@ import {
   readAllProjects,
   updateProject,
 } from '@/lib/projects-store';
+import {
+  readWorkFilterSettings,
+  saveWorkFilterSettings,
+} from '@/lib/work-filters-store';
 import type { ProjectItem } from '@/data/projects';
+
+async function syncProjectCardBadge(
+  slug: string,
+  badgeLabel: unknown,
+  badgeHidden: unknown
+): Promise<void> {
+  try {
+    const settings = await readWorkFilterSettings();
+    const nextBadges = { ...settings.projectBadges };
+    if (badgeHidden === true) {
+      nextBadges[slug] = '__hidden__';
+    } else if (typeof badgeLabel === 'string' && badgeLabel.trim()) {
+      nextBadges[slug] = badgeLabel.trim();
+    } else {
+      delete nextBadges[slug];
+    }
+    await saveWorkFilterSettings({ ...settings, projectBadges: nextBadges });
+  } catch {
+    // Do not block project save if site_settings isn't initialized yet
+  }
+}
 
 function slugify(value: string): string {
   return value
@@ -96,6 +121,9 @@ export async function POST(request: NextRequest) {
     };
 
     const result = await createProject(newProject);
+    if (body?.badgeHidden !== undefined || body?.badgeLabel !== undefined) {
+      await syncProjectCardBadge(slug, body?.badgeLabel, body?.badgeHidden);
+    }
     return NextResponse.json(
       {
         project: newProject,
@@ -189,6 +217,9 @@ export async function PATCH(request: NextRequest) {
     };
 
     const result = await updateProject(updatedProject);
+    if (body?.badgeHidden !== undefined || body?.badgeLabel !== undefined) {
+      await syncProjectCardBadge(slug, body?.badgeLabel, body?.badgeHidden);
+    }
     if (existing.image && existing.image !== updatedProject.image) {
       await cleanupUnusedCmsImage(existing.image);
     }
@@ -223,6 +254,7 @@ export async function DELETE(request: NextRequest) {
   const existing = allProjects.find((p) => p.slug === slug);
 
   const result = await deleteProject(slug);
+  await syncProjectCardBadge(slug, '', false);
   if (existing?.image) {
     await cleanupUnusedCmsImage(existing.image);
   }

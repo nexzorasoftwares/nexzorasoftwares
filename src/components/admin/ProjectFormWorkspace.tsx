@@ -7,6 +7,8 @@ import {
   ArrowLeft,
   CheckCircle2,
   ExternalLink,
+  Eye,
+  EyeOff,
   Globe,
   ImageIcon,
   Pencil,
@@ -40,6 +42,12 @@ export const ProjectFormWorkspace: React.FC<ProjectFormWorkspaceProps> = ({
   const [errorMsg, setErrorMsg] = useState('');
   const [previewMode, setPreviewMode] = useState<'client' | 'admin'>('client');
 
+  const [defaultBadgeTexts, setDefaultBadgeTexts] = useState({
+    web: 'SAAS & WEB',
+    app: 'MOBILE APP',
+    showGlobal: true,
+  });
+
   const [form, setForm] = useState({
     name: '',
     category: 'web' as 'web' | 'app',
@@ -50,6 +58,8 @@ export const ProjectFormWorkspace: React.FC<ProjectFormWorkspaceProps> = ({
     location: 'India & Global',
     year: String(new Date().getFullYear()),
     summary: '',
+    badgeLabel: '',
+    badgeHidden: false,
   });
 
   useEffect(() => {
@@ -64,6 +74,22 @@ export const ProjectFormWorkspace: React.FC<ProjectFormWorkspaceProps> = ({
         if (!authData?.authenticated) {
           router.replace('/admin');
           return;
+        }
+
+        const filtersRes = await fetch('/api/projects/filters', { cache: 'no-store' }).catch(() => null);
+        const filtersData = filtersRes && filtersRes.ok ? await filtersRes.json() : null;
+        if (!active) return;
+
+        const filterSettings = filtersData?.settings;
+        if (filterSettings) {
+          setDefaultBadgeTexts({
+            web: filterSettings.defaultWebBadge || 'SAAS & WEB',
+            app: filterSettings.defaultAppBadge || 'MOBILE APP',
+            showGlobal:
+              typeof filterSettings.showCardBadges === 'boolean'
+                ? filterSettings.showCardBadges
+                : true,
+          });
         }
 
         if (mode === 'edit' && slug) {
@@ -88,6 +114,9 @@ export const ProjectFormWorkspace: React.FC<ProjectFormWorkspaceProps> = ({
             target.sector === 'Marine' ||
             target.slug.endsWith('-app');
 
+          const savedBadge = String(filterSettings?.projectBadges?.[target.slug] ?? '');
+          const isHidden = savedBadge === '__hidden__';
+
           setForm({
             name: target.name,
             category: isApp ? 'app' : 'web',
@@ -98,6 +127,8 @@ export const ProjectFormWorkspace: React.FC<ProjectFormWorkspaceProps> = ({
             location: target.location,
             year: target.year,
             summary: target.summaryEn,
+            badgeLabel: isHidden ? '' : savedBadge,
+            badgeHidden: isHidden,
           });
         }
 
@@ -449,6 +480,53 @@ export const ProjectFormWorkspace: React.FC<ProjectFormWorkspaceProps> = ({
               </div>
 
               <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <label
+                    htmlFor="project-badge"
+                    className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#5A5D62]"
+                  >
+                    Card Badge Tag (Under Project Card)
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((prev) => ({ ...prev, badgeHidden: !prev.badgeHidden }))
+                    }
+                    className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[12px] font-semibold transition-colors ${
+                      form.badgeHidden
+                        ? 'border-red-200 bg-red-50 text-red-700'
+                        : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:bg-white'
+                    }`}
+                  >
+                    {form.badgeHidden ? (
+                      <>
+                        <EyeOff className="h-3.5 w-3.5" />
+                        <span>Badge Hidden</span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="h-3.5 w-3.5" />
+                        <span>Badge Shown</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <input
+                  id="project-badge"
+                  type="text"
+                  disabled={form.badgeHidden}
+                  value={form.badgeLabel}
+                  onChange={(e) => setForm({ ...form, badgeLabel: e.target.value })}
+                  placeholder={`Default: ${
+                    form.category === 'app'
+                      ? defaultBadgeTexts.app
+                      : defaultBadgeTexts.web
+                  } (e.g. E-COMMERCE, PHARMA, FINTECH)`}
+                  className="h-11 w-full rounded-xl border border-[#0B0B0A]/15 bg-[#FAFAFA] px-4 text-[15px] uppercase placeholder:normal-case focus:border-[#0B0B0A] focus:bg-white focus:outline-none disabled:opacity-50"
+                />
+              </div>
+
+              <div>
                 <label
                   htmlFor="project-materials"
                   className="block text-[12px] font-bold uppercase tracking-[0.12em] text-[#5A5D62] mb-2"
@@ -594,9 +672,12 @@ export const ProjectFormWorkspace: React.FC<ProjectFormWorkspaceProps> = ({
                         </span>
                       </p>
 
-                      <span className="mt-2.5 inline-block rounded-[4px] border border-[#0B0B0A]/12 bg-[#FAFAFA] px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#3B3E42]">
-                        {isMobileApp ? 'MOBILE APP' : 'SAAS & WEB'}
-                      </span>
+                      {defaultBadgeTexts.showGlobal && !form.badgeHidden && (
+                        <span className="mt-2.5 inline-block rounded-[4px] border border-[#0B0B0A]/12 bg-[#FAFAFA] px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#3B3E42]">
+                          {form.badgeLabel.trim() ||
+                            (isMobileApp ? defaultBadgeTexts.app : defaultBadgeTexts.web)}
+                        </span>
+                      )}
                     </div>
                   </div>
                 ) : (

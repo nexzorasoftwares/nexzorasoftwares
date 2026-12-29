@@ -38,6 +38,10 @@ export interface WorkCategoryPill {
 export interface WorkFilterSettings {
   buttons: WorkPrimaryButton[];
   categories: WorkCategoryPill[];
+  showCardBadges: boolean;
+  defaultWebBadge: string;
+  defaultAppBadge: string;
+  projectBadges: Record<string, string>;
 }
 
 export const DEFAULT_PRIMARY_BUTTONS: WorkPrimaryButton[] = [
@@ -207,6 +211,10 @@ export const APP_SUBTYPES: WorkCategoryPill[] = [
 export const DEFAULT_WORK_FILTER_SETTINGS: WorkFilterSettings = {
   buttons: DEFAULT_PRIMARY_BUTTONS,
   categories: [...WEB_SUBTYPES, ...APP_SUBTYPES],
+  showCardBadges: true,
+  defaultWebBadge: 'SAAS & WEB',
+  defaultAppBadge: 'MOBILE APP',
+  projectBadges: {},
 };
 
 const VALID_ICONS = new Set<ButtonIconName>(BUTTON_ICON_OPTIONS.map((i) => i.id));
@@ -246,6 +254,10 @@ function cloneDefaultSettings(): WorkFilterSettings {
       ...c,
       keywords: [...c.keywords],
     })),
+    showCardBadges: true,
+    defaultWebBadge: 'SAAS & WEB',
+    defaultAppBadge: 'MOBILE APP',
+    projectBadges: {},
   };
 }
 
@@ -284,6 +296,10 @@ export function normalizeWorkFilterSettings(raw: unknown): WorkFilterSettings {
           visible: appSet ? appSet.has(c.id) : true,
         })),
       ],
+      showCardBadges: true,
+      defaultWebBadge: 'SAAS & WEB',
+      defaultAppBadge: 'MOBILE APP',
+      projectBadges: {},
     };
   }
 
@@ -335,5 +351,34 @@ export function normalizeWorkFilterSettings(raw: unknown): WorkFilterSettings {
     }
   }
 
-  return { buttons, categories };
+  const showCardBadges =
+    typeof obj.showCardBadges === 'boolean' ? obj.showCardBadges : true;
+  const defaultWebBadge =
+    typeof obj.defaultWebBadge === 'string' && obj.defaultWebBadge.trim()
+      ? obj.defaultWebBadge.trim()
+      : 'SAAS & WEB';
+  const defaultAppBadge =
+    typeof obj.defaultAppBadge === 'string' && obj.defaultAppBadge.trim()
+      ? obj.defaultAppBadge.trim()
+      : 'MOBILE APP';
+
+  const projectBadges: Record<string, string> = {};
+  if (obj.projectBadges && typeof obj.projectBadges === 'object' && !Array.isArray(obj.projectBadges)) {
+    for (const [slug, val] of Object.entries(obj.projectBadges as Record<string, unknown>)) {
+      const cleanSlug = String(slug ?? '').trim();
+      const cleanVal = String(val ?? '').trim();
+      if (cleanSlug && cleanVal) {
+        projectBadges[cleanSlug] = cleanVal;
+      }
+    }
+  }
+
+  return {
+    buttons,
+    categories,
+    showCardBadges,
+    defaultWebBadge,
+    defaultAppBadge,
+    projectBadges,
+  };
 }

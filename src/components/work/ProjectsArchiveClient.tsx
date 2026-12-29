@@ -147,8 +147,9 @@ const ProjectCard: React.FC<{
   project: ProjectItem;
   language: Language;
   index: number;
+  filterSettings: WorkFilterSettings;
   onMissingLink: (project: ProjectItem) => void;
-}> = ({ project, language, index, onMissingLink }) => {
+}> = ({ project, language, index, filterSettings, onMissingLink }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [hovered, setHovered] = useState(false);
 
@@ -173,15 +174,18 @@ const ProjectCard: React.FC<{
 
   const isPhoneCard = isAppProject(project);
 
-  const sectorLabel = isPhoneCard
-    ? language === 'en'
-      ? 'MOBILE APP'
-      : 'APP MOBILE'
-    : project.sector === 'Residential'
-    ? 'SAAS & WEB'
-    : project.sector === 'Commercial'
+  const customBadge = filterSettings.projectBadges?.[project.slug];
+  const showBadge =
+    filterSettings.showCardBadges && customBadge !== '__hidden__';
+
+  const sectorLabel = customBadge && customBadge !== '__hidden__'
+    ? customBadge
+    : isPhoneCard
+    ? filterSettings.defaultAppBadge || (language === 'en' ? 'MOBILE APP' : 'APP MOBILE')
+    : project.sector === 'Commercial' &&
+      (!filterSettings.defaultWebBadge || filterSettings.defaultWebBadge === 'SAAS & WEB')
     ? 'ENTERPRISE CLOUD'
-    : 'MOBILE & AI';
+    : filterSettings.defaultWebBadge || 'SAAS & WEB';
 
   const cardContent = (
     <>
@@ -246,9 +250,11 @@ const ProjectCard: React.FC<{
           </span>
         </p>
 
-        <span className="mt-2.5 inline-block rounded-[3px] border border-[#0B0B0A]/12 bg-[#FAFAFA] px-2.5 py-1 text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#3B3E42]">
-          {sectorLabel}
-        </span>
+        {showBadge && (
+          <span className="mt-2.5 inline-block rounded-[3px] border border-[#0B0B0A]/12 bg-[#FAFAFA] px-2.5 py-1 text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#3B3E42]">
+            {sectorLabel}
+          </span>
+        )}
       </div>
     </>
   );
@@ -608,6 +614,7 @@ export const ProjectsArchiveClient: React.FC<{
                   project={project}
                   language={language}
                   index={idx}
+                  filterSettings={filterSettings}
                   onMissingLink={setMissingLinkProject}
                 />
               ))}
