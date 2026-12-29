@@ -3,21 +3,32 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
-import { AlertTriangle, ChevronLeft, ChevronRight, Globe, Search, Smartphone, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  Code,
+  Cpu,
+  Globe,
+  Layers,
+  Search,
+  Smartphone,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { projects, ProjectItem } from '@/data/projects';
 import { fetchProjectsFromSupabase } from '@/lib/cms';
 import { Language } from '@/i18n/translations';
 import { useLanguage } from '@/context/LanguageContext';
 import { CtaSection } from '@/components/CtaSection';
 import {
-  APP_SUBTYPES,
+  ButtonIconName,
   DEFAULT_WORK_FILTER_SETTINGS,
-  SubTypeOption,
-  WEB_SUBTYPES,
+  WorkCategoryPill,
   WorkFilterSettings,
+  WorkPrimaryButton,
 } from '@/lib/work-filters';
-
-type CategoryFilter = 'web' | 'app';
 
 const APP_SHOWCASE_SLUGS = new Set([
   'n-flowers-app',
@@ -69,8 +80,11 @@ function isAppProject(project: ProjectItem): boolean {
   return false;
 }
 
-function matchesCategory(project: ProjectItem, category: CategoryFilter): boolean {
-  if (category === 'app') return isAppProject(project);
+function projectSearchableText(project: ProjectItem): string {
+  return `${project.slug} ${project.name} ${project.taglineEn} ${project.taglineIt} ${project.scopeEn} ${project.scopeIt} ${project.summaryEn} ${project.materials.join(' ')} ${project.location} ${project.sector}`.toLowerCase();
+}
+
+function isWebProject(project: ProjectItem): boolean {
   if (WEB_SHOWCASE_SLUGS.has(project.slug)) return true;
   if (!STATIC_KNOWN_SLUGS.has(project.slug)) {
     return !isAppProject(project);
@@ -78,11 +92,56 @@ function matchesCategory(project: ProjectItem, category: CategoryFilter): boolea
   return false;
 }
 
-function matchesSubType(project: ProjectItem, subType: SubTypeOption | null): boolean {
-  if (!subType) return true;
-  const text = `${project.name} ${project.taglineEn} ${project.scopeEn} ${project.summaryEn} ${project.materials.join(' ')}`.toLowerCase();
-  return subType.keywords.some((kw) => text.includes(kw));
+function matchesKeywords(project: ProjectItem, keywords: string[]): boolean {
+  if (keywords.length === 0) return true;
+  const text = projectSearchableText(project);
+  return keywords.some((kw) => text.includes(kw.toLowerCase()));
 }
+
+function matchesButton(
+  project: ProjectItem,
+  button: WorkPrimaryButton | null,
+  buttonCategories: WorkCategoryPill[]
+): boolean {
+  if (!button) return true;
+  if (button.id === 'app') {
+    return isAppProject(project) || (button.keywords.length > 0 && matchesKeywords(project, button.keywords));
+  }
+  if (button.id === 'web') {
+    return isWebProject(project) || (button.keywords.length > 0 && matchesKeywords(project, button.keywords));
+  }
+  const effectiveKeywords =
+    button.keywords.length > 0
+      ? button.keywords
+      : Array.from(
+          new Set([
+            button.labelEn.trim().toLowerCase(),
+            ...buttonCategories.flatMap((c) =>
+              c.keywords.length > 0 ? c.keywords : [c.labelEn.trim().toLowerCase()]
+            ),
+          ])
+        ).filter(Boolean);
+  return matchesKeywords(project, effectiveKeywords);
+}
+
+function matchesSubType(project: ProjectItem, subType: WorkCategoryPill | null): boolean {
+  if (!subType) return true;
+  const effectiveKeywords =
+    subType.keywords.length > 0
+      ? subType.keywords
+      : [subType.labelEn.trim().toLowerCase()].filter(Boolean);
+  return matchesKeywords(project, effectiveKeywords);
+}
+
+const BUTTON_ICONS: Record<ButtonIconName, React.ComponentType<{ className?: string }>> = {
+  globe: Globe,
+  smartphone: Smartphone,
+  layers: Layers,
+  cpu: Cpu,
+  sparkles: Sparkles,
+  code: Code,
+  briefcase: Briefcase,
+};
 
 const ProjectCard: React.FC<{
   project: ProjectItem;
@@ -237,15 +296,15 @@ export const ProjectsArchiveClient: React.FC<{
     initialFilterSettings ?? DEFAULT_WORK_FILTER_SETTINGS
   );
 
-  const parseCategoryParam = (val: string | null): CategoryFilter =>
-    val === 'app' ? 'app' : 'web';
+  const parseCategoryParam = (val: string | null): string =>
+    val?.trim() || 'web';
   const parsePageParam = (val: string | null): number => {
     const parsed = Number(val);
     return Number.isFinite(parsed) && parsed >= 1 ? Math.floor(parsed) : 1;
   };
 
   const [query, setQuery] = useState(() => searchParams.get('q') || '');
-  const [category, setCategory] = useState<CategoryFilter>(() =>
+  const [category, setCategory] = useState<string>(() =>
     parseCategoryParam(searchParams.get('category'))
   );
   const [subTypeId, setSubTypeId] = useState<string | null>(
@@ -269,13 +328,13 @@ export const ProjectsArchiveClient: React.FC<{
   }, [searchParams]);
 
   const syncUrlParams = (
-    nextCategory: CategoryFilter,
+    nextCategory: string,
     nextSubTypeId: string | null,
     nextQuery: string,
     nextPage: number
   ) => {
     const params = new URLSearchParams();
-    if (nextCategory === 'app') params.set('category', 'app');
+    if (nextCategory && nextCategory !== 'web') params.set('category', nextCategory);
     if (nextSubTypeId) params.set('type', nextSubTypeId);
     if (nextQuery.trim()) params.set('q', nextQuery.trim());
     if (nextPage > 1) params.set('page', String(nextPage));
@@ -309,40 +368,26 @@ export const ProjectsArchiveClient: React.FC<{
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [missingLinkProject, router]);
 
-  const { showWebButton, showAppButton, visibleWebCategories, visibleAppCategories } =
-    filterSettings;
-  const bothPrimaryButtonsHidden = !showWebButton && !showAppButton;
-  const effectiveCategory: CategoryFilter =
-    showWebButton && showAppButton
-      ? category
-      : showWebButton
-      ? 'web'
-      : showAppButton
-      ? 'app'
-      : category;
+  const visibleButtons = filterSettings.buttons.filter((b) => b.visible);
+  const activeButton =
+    visibleButtons.find((b) => b.id === category) ?? visibleButtons[0] ?? null;
+  const effectiveCategory = activeButton?.id ?? category;
 
-  const visibleWebSet = new Set(visibleWebCategories);
-  const visibleAppSet = new Set(visibleAppCategories);
-  const visibleWebSubTypes = WEB_SUBTYPES.filter((s) => visibleWebSet.has(s.id));
-  const visibleAppSubTypes = APP_SUBTYPES.filter((s) => visibleAppSet.has(s.id));
+  const activeButtonCategories = activeButton
+    ? filterSettings.categories.filter((c) => c.buttonId === activeButton.id)
+    : filterSettings.categories;
 
-  const subTypes: SubTypeOption[] = bothPrimaryButtonsHidden
-    ? [...visibleWebSubTypes, ...visibleAppSubTypes]
-    : effectiveCategory === 'app'
-    ? visibleAppSubTypes
-    : visibleWebSubTypes;
-
+  const subTypes = activeButtonCategories.filter((c) => c.visible);
   const activeSubType = subTypes.find((item) => item.id === subTypeId) || null;
 
   const normalizedQuery = query.trim().toLowerCase();
   const filteredProjects = projectList.filter((project) => {
-    if (!bothPrimaryButtonsHidden && !matchesCategory(project, effectiveCategory)) {
+    if (activeButton && !matchesButton(project, activeButton, activeButtonCategories)) {
       return false;
     }
     if (!matchesSubType(project, activeSubType)) return false;
     if (!normalizedQuery) return true;
-    const searchable = `${project.name} ${project.taglineEn} ${project.taglineIt} ${project.scopeEn} ${project.scopeIt} ${project.materials.join(' ')} ${project.location}`.toLowerCase();
-    return searchable.includes(normalizedQuery);
+    return projectSearchableText(project).includes(normalizedQuery);
   });
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
@@ -352,7 +397,7 @@ export const ProjectsArchiveClient: React.FC<{
     safePage * ITEMS_PER_PAGE
   );
 
-  const handleCategorySelect = (next: CategoryFilter) => {
+  const handleCategorySelect = (next: string) => {
     if (next === effectiveCategory) return;
     setCategory(next);
     setSubTypeId(null);
@@ -463,50 +508,38 @@ export const ProjectsArchiveClient: React.FC<{
             )}
           </div>
 
-          {(showWebButton || showAppButton) && (
+          {visibleButtons.length > 0 && (
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 shrink-0">
-              {showWebButton && (
-                <button
-                  type="button"
-                  onClick={() => handleCategorySelect('web')}
-                  className={`inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border px-3.5 sm:px-5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-all duration-200 whitespace-nowrap ${
-                    effectiveCategory === 'web'
-                      ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_8px_20px_rgba(11,11,10,0.14)]'
-                      : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:border-[#0B0B0A]/40 hover:bg-white'
-                  }`}
-                >
-                  <Globe
-                    className={`h-4 w-4 ${effectiveCategory === 'web' ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/65'}`}
-                  />
-                  <span>{language === 'en' ? 'Web Development' : 'Sviluppo Web'}</span>
-                </button>
-              )}
-
-              {showAppButton && (
-                <button
-                  type="button"
-                  onClick={() => handleCategorySelect('app')}
-                  className={`inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border px-3.5 sm:px-5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-all duration-200 whitespace-nowrap ${
-                    effectiveCategory === 'app'
-                      ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_8px_20px_rgba(11,11,10,0.14)]'
-                      : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:border-[#0B0B0A]/40 hover:bg-white'
-                  }`}
-                >
-                  <Smartphone
-                    className={`h-4 w-4 ${effectiveCategory === 'app' ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/65'}`}
-                  />
-                  <span>{language === 'en' ? 'App Development' : 'Sviluppo App'}</span>
-                </button>
-              )}
+              {visibleButtons.map((btn) => {
+                const Icon = BUTTON_ICONS[btn.icon] || Globe;
+                const isSelected = activeButton?.id === btn.id;
+                return (
+                  <button
+                    key={btn.id}
+                    type="button"
+                    onClick={() => handleCategorySelect(btn.id)}
+                    className={`inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border px-3.5 sm:px-5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-all duration-200 whitespace-nowrap ${
+                      isSelected
+                        ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_8px_20px_rgba(11,11,10,0.14)]'
+                        : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:border-[#0B0B0A]/40 hover:bg-white'
+                    }`}
+                  >
+                    <Icon
+                      className={`h-4 w-4 ${isSelected ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/65'}`}
+                    />
+                    <span>{language === 'en' ? btn.labelEn : btn.labelIt || btn.labelEn}</span>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
 
-        {/* Sub-Type Filter Pills (shown when App Development or Web Development is selected) */}
+        {/* Sub-Type Filter Pills */}
         <AnimatePresence initial={false}>
           {subTypes.length > 0 && (
             <motion.div
-              key={bothPrimaryButtonsHidden ? 'all-subtypes' : effectiveCategory}
+              key={activeButton?.id ?? 'all-subtypes'}
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
