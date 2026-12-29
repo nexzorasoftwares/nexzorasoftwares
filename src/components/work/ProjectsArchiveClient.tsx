@@ -9,15 +9,15 @@ import { fetchProjectsFromSupabase } from '@/lib/cms';
 import { Language } from '@/i18n/translations';
 import { useLanguage } from '@/context/LanguageContext';
 import { CtaSection } from '@/components/CtaSection';
+import {
+  APP_SUBTYPES,
+  DEFAULT_WORK_FILTER_SETTINGS,
+  SubTypeOption,
+  WEB_SUBTYPES,
+  WorkFilterSettings,
+} from '@/lib/work-filters';
 
 type CategoryFilter = 'web' | 'app';
-
-interface SubTypeOption {
-  id: string;
-  labelEn: string;
-  labelIt: string;
-  keywords: string[];
-}
 
 const APP_SHOWCASE_SLUGS = new Set([
   'n-flowers-app',
@@ -27,17 +27,6 @@ const APP_SHOWCASE_SLUGS = new Set([
   'bag-store-app',
   'photo-shop-app',
 ]);
-
-const APP_SUBTYPES: SubTypeOption[] = [
-  { id: 'ios', labelEn: 'iOS Apps', labelIt: 'App iOS', keywords: ['ios', 'react native', 'flutter'] },
-  { id: 'react-native', labelEn: 'React Native', labelIt: 'React Native', keywords: ['react native'] },
-  { id: 'flutter', labelEn: 'Flutter', labelIt: 'Flutter', keywords: ['flutter'] },
-  { id: 'commerce', labelEn: 'Mobile Commerce', labelIt: 'Mobile Commerce', keywords: ['commerce', 'shopping', 'floral', 'fashion', 'drink', 'bag', 'photo', 'print'] },
-  { id: 'subscriptions', labelEn: 'Subscriptions & Loyalty', labelIt: 'Abbonamenti & Loyalty', keywords: ['subscription', 'loyalty', 'coupon'] },
-  { id: 'booking', labelEn: 'Booking & Events', labelIt: 'Prenotazioni & Eventi', keywords: ['booking', 'events', 'vip', 'dj'] },
-  { id: 'payments', labelEn: 'Apple & Google Pay', labelIt: 'Apple & Google Pay', keywords: ['apple & google pay', 'stripe'] },
-  { id: 'push', labelEn: 'Push & Real-Time', labelIt: 'Push & Real-Time', keywords: ['push', 'real-time', 'websockets'] },
-];
 
 const WEB_SHOWCASE_SLUGS = new Set([
   'woodfast-furniture',
@@ -62,22 +51,6 @@ const WEB_SHOWCASE_SLUGS = new Set([
   'ammi-ki-dukan',
   'sidra-store',
 ]);
-
-const WEB_SUBTYPES: SubTypeOption[] = [
-  {
-    id: 'ecommerce',
-    labelEn: 'E-Commerce',
-    labelIt: 'E-Commerce',
-    keywords: ['woodfast', 'cake', 'urban thread', 'farmly', 'jannatul', 'notebook', 'icecream', 'soda', 'ammi', 'sidra'],
-  },
-  { id: 'home-auto', labelEn: 'Home & Auto', labelIt: 'Casa & Auto', keywords: ['electric', 'repairing', 'fastservice'] },
-  { id: 'hospitality', labelEn: 'Hospitality & Travel', labelIt: 'Hospitality & Viaggi', keywords: ['red pub', '5star', 'disneyland'] },
-  { id: 'real-estate', labelEn: 'Real Estate', labelIt: 'Immobiliare', keywords: ['homevista', 'real estate'] },
-  { id: 'education', labelEn: 'Education', labelIt: 'Formazione', keywords: ['itvtec', 'education'] },
-  { id: 'events', labelEn: 'Events & Media', labelIt: 'Eventi & Media', keywords: ['dj music'] },
-  { id: 'industrial', labelEn: 'Industrial B2B', labelIt: 'Industria B2B', keywords: ['bharatcem', 'manufacturing'] },
-  { id: 'portals', labelEn: 'Portals & Matchmaking', labelIt: 'Portali & Community', keywords: ['nikaah', 'matrimony'] },
-];
 
 const STATIC_KNOWN_SLUGS = new Set(projects.map((p) => p.slug));
 
@@ -252,10 +225,17 @@ const ProjectCard: React.FC<{
   );
 };
 
-export const ProjectsArchiveClient: React.FC<{ basePath?: '/projects' | '/work' }> = () => {
+export const ProjectsArchiveClient: React.FC<{
+  basePath?: '/projects' | '/work';
+  initialFilterSettings?: WorkFilterSettings;
+}> = ({ initialFilterSettings }) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
+  const [filterSettings, setFilterSettings] = useState<WorkFilterSettings>(
+    initialFilterSettings ?? DEFAULT_WORK_FILTER_SETTINGS
+  );
 
   const parseCategoryParam = (val: string | null): CategoryFilter =>
     val === 'app' ? 'app' : 'web';
@@ -309,6 +289,14 @@ export const ProjectsArchiveClient: React.FC<{ basePath?: '/projects' | '/work' 
 
   useEffect(() => {
     fetchProjectsFromSupabase().then(setProjectList);
+    fetch('/api/projects/filters', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.settings) {
+          setFilterSettings(data.settings);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -321,13 +309,36 @@ export const ProjectsArchiveClient: React.FC<{ basePath?: '/projects' | '/work' 
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [missingLinkProject, router]);
 
-  const subTypes =
-    category === 'app' ? APP_SUBTYPES : category === 'web' ? WEB_SUBTYPES : [];
+  const { showWebButton, showAppButton, visibleWebCategories, visibleAppCategories } =
+    filterSettings;
+  const bothPrimaryButtonsHidden = !showWebButton && !showAppButton;
+  const effectiveCategory: CategoryFilter =
+    showWebButton && showAppButton
+      ? category
+      : showWebButton
+      ? 'web'
+      : showAppButton
+      ? 'app'
+      : category;
+
+  const visibleWebSet = new Set(visibleWebCategories);
+  const visibleAppSet = new Set(visibleAppCategories);
+  const visibleWebSubTypes = WEB_SUBTYPES.filter((s) => visibleWebSet.has(s.id));
+  const visibleAppSubTypes = APP_SUBTYPES.filter((s) => visibleAppSet.has(s.id));
+
+  const subTypes: SubTypeOption[] = bothPrimaryButtonsHidden
+    ? [...visibleWebSubTypes, ...visibleAppSubTypes]
+    : effectiveCategory === 'app'
+    ? visibleAppSubTypes
+    : visibleWebSubTypes;
+
   const activeSubType = subTypes.find((item) => item.id === subTypeId) || null;
 
   const normalizedQuery = query.trim().toLowerCase();
   const filteredProjects = projectList.filter((project) => {
-    if (!matchesCategory(project, category)) return false;
+    if (!bothPrimaryButtonsHidden && !matchesCategory(project, effectiveCategory)) {
+      return false;
+    }
     if (!matchesSubType(project, activeSubType)) return false;
     if (!normalizedQuery) return true;
     const searchable = `${project.name} ${project.taglineEn} ${project.taglineIt} ${project.scopeEn} ${project.scopeIt} ${project.materials.join(' ')} ${project.location}`.toLowerCase();
@@ -342,7 +353,7 @@ export const ProjectsArchiveClient: React.FC<{ basePath?: '/projects' | '/work' 
   );
 
   const handleCategorySelect = (next: CategoryFilter) => {
-    if (next === category) return;
+    if (next === effectiveCategory) return;
     setCategory(next);
     setSubTypeId(null);
     setPage(1);
@@ -353,12 +364,12 @@ export const ProjectsArchiveClient: React.FC<{ basePath?: '/projects' | '/work' 
     const nextSubType = subTypeId === id ? null : id;
     setSubTypeId(nextSubType);
     setPage(1);
-    syncUrlParams(category, nextSubType, query, 1);
+    syncUrlParams(effectiveCategory, nextSubType, query, 1);
   };
 
   const handlePageChange = (nextPage: number) => {
     setPage(nextPage);
-    syncUrlParams(category, subTypeId, query, nextPage);
+    syncUrlParams(effectiveCategory, subTypeId, query, nextPage);
     topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -427,7 +438,7 @@ export const ProjectsArchiveClient: React.FC<{ basePath?: '/projects' | '/work' 
                 const nextQ = e.target.value;
                 setQuery(nextQ);
                 setPage(1);
-                syncUrlParams(category, subTypeId, nextQ, 1);
+                syncUrlParams(effectiveCategory, subTypeId, nextQ, 1);
               }}
               placeholder={
                 language === 'en'
@@ -443,7 +454,7 @@ export const ProjectsArchiveClient: React.FC<{ basePath?: '/projects' | '/work' 
                 onClick={() => {
                   setQuery('');
                   setPage(1);
-                  syncUrlParams(category, subTypeId, '', 1);
+                  syncUrlParams(effectiveCategory, subTypeId, '', 1);
                 }}
                 className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#0B0B0A]/50 hover:bg-[#0B0B0A]/10 hover:text-[#0B0B0A] transition-colors"
               >
@@ -452,44 +463,50 @@ export const ProjectsArchiveClient: React.FC<{ basePath?: '/projects' | '/work' 
             )}
           </div>
 
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleCategorySelect('web')}
-              className={`inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border px-3.5 sm:px-5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-all duration-200 whitespace-nowrap ${
-                category === 'web'
-                  ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_8px_20px_rgba(11,11,10,0.14)]'
-                  : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:border-[#0B0B0A]/40 hover:bg-white'
-              }`}
-            >
-              <Globe
-                className={`h-4 w-4 ${category === 'web' ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/65'}`}
-              />
-              <span>{language === 'en' ? 'Web Development' : 'Sviluppo Web'}</span>
-            </button>
+          {(showWebButton || showAppButton) && (
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 shrink-0">
+              {showWebButton && (
+                <button
+                  type="button"
+                  onClick={() => handleCategorySelect('web')}
+                  className={`inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border px-3.5 sm:px-5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-all duration-200 whitespace-nowrap ${
+                    effectiveCategory === 'web'
+                      ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_8px_20px_rgba(11,11,10,0.14)]'
+                      : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:border-[#0B0B0A]/40 hover:bg-white'
+                  }`}
+                >
+                  <Globe
+                    className={`h-4 w-4 ${effectiveCategory === 'web' ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/65'}`}
+                  />
+                  <span>{language === 'en' ? 'Web Development' : 'Sviluppo Web'}</span>
+                </button>
+              )}
 
-            <button
-              type="button"
-              onClick={() => handleCategorySelect('app')}
-              className={`inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border px-3.5 sm:px-5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-all duration-200 whitespace-nowrap ${
-                category === 'app'
-                  ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_8px_20px_rgba(11,11,10,0.14)]'
-                  : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:border-[#0B0B0A]/40 hover:bg-white'
-              }`}
-            >
-              <Smartphone
-                className={`h-4 w-4 ${category === 'app' ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/65'}`}
-              />
-              <span>{language === 'en' ? 'App Development' : 'Sviluppo App'}</span>
-            </button>
-          </div>
+              {showAppButton && (
+                <button
+                  type="button"
+                  onClick={() => handleCategorySelect('app')}
+                  className={`inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2 rounded-xl border px-3.5 sm:px-5 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-all duration-200 whitespace-nowrap ${
+                    effectiveCategory === 'app'
+                      ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_8px_20px_rgba(11,11,10,0.14)]'
+                      : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:border-[#0B0B0A]/40 hover:bg-white'
+                  }`}
+                >
+                  <Smartphone
+                    className={`h-4 w-4 ${effectiveCategory === 'app' ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/65'}`}
+                  />
+                  <span>{language === 'en' ? 'App Development' : 'Sviluppo App'}</span>
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Sub-Type Filter Pills (shown when App Development or Web Development is selected) */}
         <AnimatePresence initial={false}>
           {subTypes.length > 0 && (
             <motion.div
-              key={category}
+              key={bothPrimaryButtonsHidden ? 'all-subtypes' : effectiveCategory}
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}

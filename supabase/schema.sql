@@ -103,6 +103,13 @@ CREATE TABLE IF NOT EXISTS public.team_members (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 6. Site Settings (Admin-controlled UI visibility & configuration)
+CREATE TABLE IF NOT EXISTS public.site_settings (
+  key TEXT PRIMARY KEY,
+  value JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Grant table privileges to Supabase API roles (RLS policies below still apply)
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
@@ -110,7 +117,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
   public.projects,
   public.blogs,
   public.services,
-  public.team_members
+  public.team_members,
+  public.site_settings
 TO anon, authenticated;
 
 -- Enable Row Level Security
@@ -119,6 +127,7 @@ ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.blogs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.services ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.team_members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 
 -- Public Read Policies for Website Catalog Tables
 DROP POLICY IF EXISTS "Public read projects" ON public.projects;
@@ -172,3 +181,15 @@ CREATE POLICY "Update leads" ON public.leads FOR UPDATE USING (true) WITH CHECK 
 
 DROP POLICY IF EXISTS "Delete leads" ON public.leads;
 CREATE POLICY "Delete leads" ON public.leads FOR DELETE USING (true);
+
+DROP POLICY IF EXISTS "Public read site_settings" ON public.site_settings;
+CREATE POLICY "Public read site_settings" ON public.site_settings FOR SELECT USING (true);
+
+DROP POLICY IF EXISTS "Insert site_settings" ON public.site_settings;
+CREATE POLICY "Insert site_settings" ON public.site_settings FOR INSERT WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Update site_settings" ON public.site_settings;
+CREATE POLICY "Update site_settings" ON public.site_settings FOR UPDATE USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Delete site_settings" ON public.site_settings;
+CREATE POLICY "Delete site_settings" ON public.site_settings FOR DELETE USING (true);

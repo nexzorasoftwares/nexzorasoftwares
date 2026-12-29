@@ -1,10 +1,17 @@
 import { Suspense } from 'react';
 import { ProjectsArchiveClient } from '@/components/work/ProjectsArchiveClient';
+import { readWorkFilterSettings } from '@/lib/work-filters-store';
 
-export default function WorkPage() {
+export const dynamic = 'force-dynamic';
+
+export default async function WorkPage() {
+  const initialFilterSettings = await readWorkFilterSettings();
   return (
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <ProjectsArchiveClient basePath="/work" />
+      <ProjectsArchiveClient
+        basePath="/work"
+        initialFilterSettings={initialFilterSettings}
+      />
     </Suspense>
   );
 }
