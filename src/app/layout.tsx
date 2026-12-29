@@ -5,10 +5,38 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'https://nexzorasoftwares.vercel.app')
+).replace(/\/$/, '');
+
+const SITE_TITLE = 'Nexzora Softwares — Beyond The Code';
+const SITE_DESCRIPTION =
+  'Custom websites, mobile apps, SaaS platforms, and AI automation engineered for speed, reliability, and measurable growth.';
+
 export const metadata: Metadata = {
-  title: 'Nexzora Softwares — Beyond The Code',
-  description:
-    'We turn ambitious product visions into resilient digital platforms, SaaS systems, and AI-powered software.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: SITE_TITLE,
+    template: '%s | Nexzora Softwares',
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'Nexzora Softwares',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: '/',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
