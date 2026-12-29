@@ -4,30 +4,44 @@ import { LanguageProvider } from '@/context/LanguageContext';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
+import {
+  DEFAULT_KEYWORDS,
+  getSiteUrl,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+} from '@/lib/seo';
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : 'https://nexzorasoftwares.vercel.app')
-).replace(/\/$/, '');
-
-const SITE_TITLE = 'Nexzora Softwares — Beyond The Code';
-const SITE_DESCRIPTION =
-  'Custom websites, mobile apps, SaaS platforms, and AI automation engineered for speed, reliability, and measurable growth.';
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: SITE_TITLE,
-    template: '%s | Nexzora Softwares',
+    template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  keywords: DEFAULT_KEYWORDS,
+  authors: [{ name: SITE_NAME, url: siteUrl }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
     type: 'website',
-    siteName: 'Nexzora Softwares',
+    siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: '/',
@@ -44,6 +58,32 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteUrl}/#organization`,
+        name: SITE_NAME,
+        url: siteUrl,
+        logo: `${siteUrl}/icon.png`,
+        email: 'mdsoftware51068@gmail.com',
+        telephone: '+91-62010-69758',
+        sameAs: ['https://www.instagram.com/mdsoftware51068/'],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: siteUrl,
+        name: SITE_NAME,
+        description: SITE_DESCRIPTION,
+        publisher: {
+          '@id': `${siteUrl}/#organization`,
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="en">
       <head>
@@ -52,6 +92,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="font-sans bg-[#080808] text-[#F5EFE6] antialiased selection:bg-[#C49A6C]/30 selection:text-white min-h-screen flex flex-col">
