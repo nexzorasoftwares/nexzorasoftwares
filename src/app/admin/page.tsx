@@ -25,6 +25,7 @@ import {
   Plus,
   RefreshCw,
   Search,
+  Share2,
   Trash2,
   Users,
   X,
@@ -40,8 +41,10 @@ import {
   TeamMemberRecord,
 } from '@/lib/cms';
 import { WorkFiltersManager } from '@/components/admin/WorkFiltersManager';
+import { SocialLinksManager } from '@/components/admin/SocialLinksManager';
+import { DEFAULT_SOCIAL_LINKS, SocialLinkItem } from '@/lib/social-links';
 
-type AdminTab = 'overview' | 'leads' | 'projects' | 'blogs' | 'team';
+type AdminTab = 'overview' | 'leads' | 'projects' | 'blogs' | 'team' | 'social';
 
 const APP_SLUGS = new Set([
   'n-flowers-app',
@@ -78,7 +81,8 @@ function AdminDashboardContent() {
     value === 'leads' ||
     value === 'projects' ||
     value === 'blogs' ||
-    value === 'team';
+    value === 'team' ||
+    value === 'social';
 
   const urlTabParam = searchParams.get('tab');
   const initialTab: AdminTab = isAdminTab(urlTabParam) ? urlTabParam : 'overview';
@@ -90,6 +94,7 @@ function AdminDashboardContent() {
   const [projectsList, setProjectsList] = useState<ProjectItem[]>(staticProjects);
   const [blogsList, setBlogsList] = useState<BlogPost[]>(staticBlogs);
   const [teamRoster, setTeamRoster] = useState<TeamMemberRecord[]>(FALLBACK_TEAM);
+  const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>(DEFAULT_SOCIAL_LINKS);
   const [loadingLeads, setLoadingLeads] = useState(true);
   const [leadStatusFilter, setLeadStatusFilter] = useState<'All' | LeadStatus>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -152,14 +157,16 @@ function AdminDashboardContent() {
 
   const fetchCmsData = async () => {
     try {
-      const [projData, blogData, teamData] = await Promise.all([
+      const [projData, blogData, teamData, socialRes] = await Promise.all([
         fetchProjectsFromSupabase(),
         fetchBlogsFromSupabase(),
         fetchTeamFromSupabase(),
+        fetch('/api/social-links', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
       ]);
       if (projData.length > 0) setProjectsList(projData);
       if (blogData.length > 0) setBlogsList(blogData);
       if (teamData.length > 0) setTeamRoster(teamData);
+      if (Array.isArray(socialRes?.links)) setSocialLinks(socialRes.links);
     } catch {
       // Retain local fallback data on transient errors
     }
@@ -450,6 +457,12 @@ function AdminDashboardContent() {
     { id: 'projects', label: 'Projects Portfolio', icon: FolderKanban, badge: projectsList.length },
     { id: 'blogs', label: 'Blogs & Articles', icon: BookOpen, badge: blogsList.length },
     { id: 'team', label: 'Team Roster', icon: Users, badge: teamRoster.length },
+    {
+      id: 'social',
+      label: 'Social Links',
+      icon: Share2,
+      badge: socialLinks.filter((l) => l.visible).length,
+    },
   ];
 
   const tabHeadingMap: Record<AdminTab, { title: string; subtitle: string }> = {
@@ -472,6 +485,10 @@ function AdminDashboardContent() {
     team: {
       title: 'Leadership & Team',
       subtitle: 'Co-founders and core software engineering squad shown on /about.',
+    },
+    social: {
+      title: 'Footer Social Links',
+      subtitle: 'Edit URLs, labels, icons, order, and visibility for the website footer social links.',
     },
   };
 
@@ -1559,6 +1576,14 @@ function AdminDashboardContent() {
                 })}
               </div>
             </div>
+          )}
+
+          {/* TAB 6: SOCIAL LINKS */}
+          {activeTab === 'social' && (
+            <SocialLinksManager
+              onUnauthorized={() => setIsAuthenticated(false)}
+              onLinksChange={setSocialLinks}
+            />
           )}
         </div>
       </main>

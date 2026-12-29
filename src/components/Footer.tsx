@@ -1,20 +1,41 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Mail, Phone } from 'lucide-react';
 import { translations } from '@/i18n/translations';
 import { useLanguage } from '@/context/LanguageContext';
+import { SocialIcon } from '@/components/SocialIcon';
+import { DEFAULT_SOCIAL_LINKS, SocialLinkItem } from '@/lib/social-links';
 
 export const Footer: React.FC = () => {
   const pathname = usePathname() || '/';
   const { language } = useLanguage();
   const t = translations[language];
+  const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>(DEFAULT_SOCIAL_LINKS);
+
+  useEffect(() => {
+    if (pathname.startsWith('/admin')) return;
+    let active = true;
+    fetch('/api/social-links', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.links)) {
+          setSocialLinks(data.links);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   if (pathname.startsWith('/admin')) {
     return null;
   }
+
+  const visibleSocialLinks = socialLinks.filter((item) => item.visible);
 
   return (
     <footer className="relative z-30 bg-[#05070F] text-white pt-16 sm:pt-20 pb-8 border-t border-white/[0.08] overflow-hidden">
@@ -129,114 +150,30 @@ export const Footer: React.FC = () => {
               </ul>
             </div>
 
-            <div className="col-span-2 sm:col-span-1">
-              <h4 className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-white">
-                {t.footer.social}
-              </h4>
-              <ul className="space-y-3 text-[15px] text-[#B8C2D4]">
-                <li>
-                  <a
-                    href="https://www.instagram.com/mdsoftware51068/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex items-center gap-2.5 hover:text-[#00D4FF] transition-colors"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#A4B0C4] transition-colors group-hover:border-[#00D4FF]/45 group-hover:text-[#00D4FF]">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-3.5 w-3.5 shrink-0"
-                        aria-hidden="true"
+            {visibleSocialLinks.length > 0 && (
+              <div className="col-span-2 sm:col-span-1">
+                <h4 className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-white">
+                  {t.footer.social}
+                </h4>
+                <ul className="space-y-3 text-[15px] text-[#B8C2D4]">
+                  {visibleSocialLinks.map((item) => (
+                    <li key={item.id}>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-center gap-2.5 hover:text-[#00D4FF] transition-colors"
                       >
-                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                      </svg>
-                    </span>
-                    <span>Instagram</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.facebook.com/profile.php?id=61597071153425"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex items-center gap-2.5 hover:text-[#00D4FF] transition-colors"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#A4B0C4] transition-colors group-hover:border-[#00D4FF]/45 group-hover:text-[#00D4FF]">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-3.5 w-3.5 shrink-0"
-                        aria-hidden="true"
-                      >
-                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                      </svg>
-                    </span>
-                    <span>Facebook</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.youtube.com/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex items-center gap-2.5 hover:text-[#00D4FF] transition-colors"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#A4B0C4] transition-colors group-hover:border-[#00D4FF]/45 group-hover:text-[#00D4FF]">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-3.5 w-3.5 shrink-0"
-                        aria-hidden="true"
-                      >
-                        <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-                        <path d="m10 15 5-3-5-3z" />
-                      </svg>
-                    </span>
-                    <span>YouTube</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://www.linkedin.com/in/md-software-299975453/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex items-center gap-2.5 hover:text-[#00D4FF] transition-colors"
-                  >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#A4B0C4] transition-colors group-hover:border-[#00D4FF]/45 group-hover:text-[#00D4FF]">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-3.5 w-3.5 shrink-0"
-                        aria-hidden="true"
-                      >
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                        <rect width="4" height="12" x="2" y="9" />
-                        <circle cx="4" cy="4" r="2" />
-                      </svg>
-                    </span>
-                    <span>LinkedIn</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#A4B0C4] transition-colors group-hover:border-[#00D4FF]/45 group-hover:text-[#00D4FF]">
+                          <SocialIcon icon={item.icon} />
+                        </span>
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </div>
