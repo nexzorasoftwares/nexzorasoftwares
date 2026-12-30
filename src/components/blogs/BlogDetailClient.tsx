@@ -198,14 +198,14 @@ export const BlogDetailClient: React.FC<{
                 </a>
 
                 <a
-                  href="mailto:mdsoftware51068@gmail.com"
+                  href="mailto:nexzorasoftwares@gmail.com"
                   className="flex items-center gap-3.5 hover:text-[#3B3E42] transition-colors w-fit"
                 >
                   <Mail className="w-[18px] h-[18px] shrink-0 text-[#0B0B0A]" strokeWidth={2.4} />
                   <span>
                     {language === 'en'
-                      ? 'E-MAIL US AT:- mdsoftware51068@gmail.com'
-                      : 'SCRIVICI A:- mdsoftware51068@gmail.com'}
+                      ? 'E-MAIL US AT:- nexzorasoftwares@gmail.com'
+                      : 'SCRIVICI A:- nexzorasoftwares@gmail.com'}
                   </span>
                 </a>
               </div>

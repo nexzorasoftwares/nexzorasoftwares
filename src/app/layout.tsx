@@ -70,7 +70,7 @@ export default function RootLayout({
         name: SITE_NAME,
         url: siteUrl,
         logo: `${siteUrl}/icon.png`,
-        email: 'mdsoftware51068@gmail.com',
+        email: 'nexzorasoftwares@gmail.com',
         telephone: '+91-62010-69758',
         sameAs: ['https://www.instagram.com/mdsoftware51068/'],
       },

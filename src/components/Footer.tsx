@@ -71,13 +71,13 @@ export const Footer: React.FC = () => {
 
             <div className="mt-7 flex flex-col gap-3 max-w-[340px]">
               <a
-                href="mailto:mdsoftware51068@gmail.com"
+                href="mailto:nexzorasoftwares@gmail.com"
                 className="group flex items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-2.5 text-[14.5px] sm:text-[15px] text-[#DCE3F0] transition-all duration-200 hover:border-[#00D4FF]/40 hover:bg-[#0A1328]/70 hover:text-white"
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#00D4FF]/25 bg-[#091229] text-[#00D4FF] transition-all duration-200 group-hover:border-[#00D4FF]/60 group-hover:shadow-[0_0_16px_rgba(0,212,255,0.22)]">
                   <Mail className="h-4 w-4" />
                 </span>
-                <span className="truncate">mdsoftware51068@gmail.com</span>
+                <span className="truncate">nexzorasoftwares@gmail.com</span>
               </a>
 
               <a

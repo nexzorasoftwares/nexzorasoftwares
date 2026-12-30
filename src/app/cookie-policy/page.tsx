@@ -206,11 +206,11 @@ export default function CookiePolicyPage() {
               </h3>
               <div className="mt-3 flex flex-wrap items-center gap-4 text-[14px] text-[#DCE4F2]">
                 <a
-                  href="mailto:mdsoftware51068@gmail.com"
+                  href="mailto:nexzorasoftwares@gmail.com"
                   className="inline-flex items-center gap-2 hover:text-[#00D4FF] transition-colors"
                 >
                   <Mail className="h-4 w-4 text-[#00D4FF]" />
-                  <span>mdsoftware51068@gmail.com</span>
+                  <span>nexzorasoftwares@gmail.com</span>
                 </a>
               </div>
             </div>

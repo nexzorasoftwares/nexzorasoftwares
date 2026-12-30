@@ -55,7 +55,7 @@ export default function ContactPage() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('mdsoftware51068@gmail.com');
+      await navigator.clipboard.writeText('nexzorasoftwares@gmail.com');
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
@@ -193,10 +193,10 @@ export default function ContactPage() {
                     {language === 'en' ? 'Direct Engineering Desk' : 'Desk Ingegneria Diretta'}
                   </span>
                   <a
-                    href="mailto:mdsoftware51068@gmail.com"
+                    href="mailto:nexzorasoftwares@gmail.com"
                     className="mt-2 block text-[13.5px] sm:text-[19px] font-semibold text-[#0B0B0A] tracking-[-0.01em] hover:text-[#3B3E42] transition-colors"
                   >
-                    mdsoftware51068@gmail.com
+                    nexzorasoftwares@gmail.com
                   </a>
                 </div>
 
