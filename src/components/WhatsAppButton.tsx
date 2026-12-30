@@ -11,9 +11,9 @@ export const WhatsAppButton: React.FC = () => {
   }
   return (
     <motion.a
-      href="https://wa.me/"
+      href="https://wa.me/916201069758"
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       initial={{ opacity: 0.9, scale: 0.95 }}
       animate={{
