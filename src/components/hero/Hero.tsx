@@ -687,15 +687,15 @@ export const Hero: React.FC = () => {
 
       {/* Foreground Layout Container */}
       <div className="relative z-30 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-between px-5 sm:px-8 lg:px-12 pt-20 pb-5 sm:pt-24 sm:pb-7 pointer-events-none">
-        {/* Main Content Grid (55% Left Editorial Column on Desktop, Bottom Half on Mobile) */}
+        {/* Main Content Grid (Compact Left Editorial Column on Desktop, Bottom Half on Mobile) */}
         <div
           ref={contentRef}
           className="flex flex-1 flex-col justify-end pb-4 xl:justify-center xl:pb-0"
         >
-          <div className="w-full xl:w-[55%] pointer-events-auto">
+          <div className="w-full xl:w-[46%] pointer-events-auto">
             <p
               style={{ fontFamily: FONT_MONO }}
-              className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#9A9A9A] mb-3 sm:mb-5"
+              className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A] mb-2.5 sm:mb-4"
             >
               {HERO_CONTENT.eyebrow}
             </p>
@@ -705,8 +705,8 @@ export const Hero: React.FC = () => {
               <h1
                 style={{
                   fontFamily: FONT_HEADLINE,
-                  fontSize: 'clamp(2.75rem, 8vw, 8.5rem)',
-                  lineHeight: 0.92,
+                  fontSize: 'clamp(2.25rem, 5.4vw, 5.25rem)',
+                  lineHeight: 0.94,
                   letterSpacing: '-0.035em',
                 }}
                 className="font-bold uppercase text-[#F5F5F5] select-text"
@@ -719,17 +719,17 @@ export const Hero: React.FC = () => {
               </h1>
             </div>
 
-            <div ref={bodyBlockRef} className="mt-4 sm:mt-7 max-w-[520px]">
-              <p className="text-[15px] sm:text-[17px] leading-[1.6] text-[#9A9A9A] select-text">
+            <div ref={bodyBlockRef} className="mt-3.5 sm:mt-5 max-w-[430px]">
+              <p className="text-[13.5px] sm:text-[15px] leading-[1.6] text-[#9A9A9A] select-text">
                 {HERO_CONTENT.paragraph}
               </p>
 
-              <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3.5">
                 {/* Primary CTA: Solid white -> wipe to black with white border on hover */}
                 <Link
                   ref={primaryBtnRef}
                   href={HERO_CONTENT.primaryCta.href}
-                  className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-sm border border-[#F5F5F5] bg-[#F5F5F5] px-6 text-[13.5px] font-semibold text-[#050505] transition-[transform,color] duration-300 ease-out will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+                  className="group relative inline-flex h-10 sm:h-11 items-center justify-center overflow-hidden rounded-sm border border-[#F5F5F5] bg-[#F5F5F5] px-5 text-[12.5px] font-semibold text-[#050505] transition-[transform,color] duration-300 ease-out will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
                 >
                   <span
                     aria-hidden="true"
@@ -744,7 +744,7 @@ export const Hero: React.FC = () => {
                 <Link
                   ref={secondaryBtnRef}
                   href={HERO_CONTENT.secondaryCta.href}
-                  className="inline-flex h-12 items-center justify-center rounded-sm border border-[rgba(255,255,255,0.3)] bg-transparent px-6 text-[13.5px] font-medium text-[#F5F5F5] transition-[transform,border-color,background-color] duration-300 ease-out hover:border-[#F5F5F5] hover:bg-[#0E0E0E]/60 will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+                  className="inline-flex h-10 sm:h-11 items-center justify-center rounded-sm border border-[rgba(255,255,255,0.3)] bg-transparent px-5 text-[12.5px] font-medium text-[#F5F5F5] transition-[transform,border-color,background-color] duration-300 ease-out hover:border-[#F5F5F5] hover:bg-[#0E0E0E]/60 will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
                 >
                   <span>{HERO_CONTENT.secondaryCta.label}</span>
                 </Link>
