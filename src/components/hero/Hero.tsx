@@ -5,8 +5,8 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Menu, X } from 'lucide-react';
-import { HERO_CONFIG, HERO_CONTENT } from './content';
+import { Menu, X } from 'lucide-react';
+import { HERO_CONTENT } from './content';
 import { useDeviceTier } from './hooks/useDeviceTier';
 import { usePointerAndTouch } from './hooks/usePointerAndTouch';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
@@ -162,7 +162,6 @@ export const Hero: React.FC = () => {
   const [isTabVisible, setIsTabVisible] = useState(true);
   const [navScrolled, setNavScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [localTime, setLocalTime] = useState('');
 
   const animRef = useRef<HeroAnimationState>({
     introGridOpacity: 1,
@@ -179,24 +178,6 @@ export const Hero: React.FC = () => {
       setShouldRenderCanvas(true);
     });
     return () => window.cancelAnimationFrame(id);
-  }, []);
-
-  // Live corner local time
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      setLocalTime(
-        now.toLocaleTimeString([], {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        })
-      );
-    };
-    updateClock();
-    const timer = window.setInterval(updateClock, 1000);
-    return () => window.clearInterval(timer);
   }, []);
 
   // Navbar glass backdrop on scroll
@@ -634,12 +615,6 @@ export const Hero: React.FC = () => {
             >
               {HERO_CONTENT.navCta.label}
             </Link>
-            <p
-              style={{ fontFamily: FONT_MONO }}
-              className="text-center text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A]"
-            >
-              {HERO_CONTENT.cornerCode} {localTime ? `• ${localTime}` : ''}
-            </p>
           </div>
         </div>
       )}
@@ -710,22 +685,6 @@ export const Hero: React.FC = () => {
         }}
       />
 
-      {/* Corner Faint Monospace Details */}
-      <div
-        aria-hidden="true"
-        style={{ fontFamily: FONT_MONO }}
-        className="pointer-events-none hidden sm:block absolute left-8 lg:left-12 top-20 z-20 text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A]/60"
-      >
-        {HERO_CONTENT.cornerCode}
-      </div>
-      <div
-        aria-hidden="true"
-        style={{ fontFamily: FONT_MONO }}
-        className="pointer-events-none hidden sm:block absolute right-8 lg:right-12 top-20 z-20 text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A]/60 tabular-nums"
-      >
-        {localTime ? `LOC ${localTime}` : 'LOC --:--:--'}
-      </div>
-
       {/* Foreground Layout Container */}
       <div className="relative z-30 mx-auto flex h-full w-full max-w-[1440px] flex-col justify-between px-5 sm:px-8 lg:px-12 pt-20 pb-5 sm:pt-24 sm:pb-7 pointer-events-none">
         {/* Main Content Grid (55% Left Editorial Column on Desktop, Bottom Half on Mobile) */}
@@ -781,48 +740,25 @@ export const Hero: React.FC = () => {
                   </span>
                 </Link>
 
-                {/* Secondary CTA: Transparent + 30% white border + sliding arrow */}
+                {/* Secondary CTA: Transparent + 30% white border */}
                 <Link
                   ref={secondaryBtnRef}
                   href={HERO_CONTENT.secondaryCta.href}
-                  className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-sm border border-[rgba(255,255,255,0.3)] bg-transparent px-6 text-[13.5px] font-medium text-[#F5F5F5] transition-[transform,border-color,background-color] duration-300 ease-out hover:border-[#F5F5F5] hover:bg-[#0E0E0E]/60 will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+                  className="inline-flex h-12 items-center justify-center rounded-sm border border-[rgba(255,255,255,0.3)] bg-transparent px-6 text-[13.5px] font-medium text-[#F5F5F5] transition-[transform,border-color,background-color] duration-300 ease-out hover:border-[#F5F5F5] hover:bg-[#0E0E0E]/60 will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
                 >
                   <span>{HERO_CONTENT.secondaryCta.label}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Service Row + Scroll Indicator */}
+        {/* Bottom Scroll Indicator */}
         <div
           ref={bottomRowRef}
-          className="border-t border-[rgba(255,255,255,0.12)] pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pointer-events-auto"
+          className="hidden sm:flex items-center justify-end pointer-events-auto"
         >
-          <div
-            style={{ fontFamily: FONT_MONO }}
-            className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#9A9A9A]"
-          >
-            {HERO_CONTENT.services.map((service, idx) => (
-              <React.Fragment key={service}>
-                <span className="truncate">{service}</span>
-                {idx < HERO_CONTENT.services.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="hidden sm:inline text-[rgba(255,255,255,0.22)]"
-                  >
-                    /
-                  </span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="hidden sm:flex items-center gap-3 shrink-0"
-          >
+          <div aria-hidden="true" className="flex items-center gap-3 shrink-0">
             <span
               style={{ fontFamily: FONT_MONO }}
               className="text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A]"
