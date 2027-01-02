@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { HeroSectorsStage } from '@/components/HeroSectorsStage';
+import { Hero } from '@/components/hero/Hero';
 import { CraftSection } from '@/components/CraftSection';
 import { VideoShowcaseSection } from '@/components/VideoShowcaseSection';
 import { FourPillarsSection } from '@/components/FourPillarsSection';
@@ -19,13 +19,9 @@ export const metadata: Metadata = buildPageMetadata({
 export default function HomePage() {
   return (
     <main className="relative">
-      <div className="relative">
-        <HeroSectorsStage />
-        <div className="relative z-20">
-          <CraftSection />
-        </div>
-      </div>
+      <Hero />
       <div className="relative z-20">
+        <CraftSection />
         <VideoShowcaseSection />
         <FourPillarsSection />
         <ComplexitySection />

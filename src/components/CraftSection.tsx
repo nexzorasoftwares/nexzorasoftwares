@@ -10,14 +10,14 @@ export const CraftSection: React.FC = () => {
   const t = translations[language].craft;
 
   return (
-    <section className="relative z-20 -mt-[130px] sm:-mt-[180px] lg:-mt-[220px]">
-      {/* Sweeping White Architectural Curve Rising Over Static Hero */}
+    <section className="relative z-20 bg-[#050505]">
+      {/* Sweeping White Architectural Curve Transitioning From Monochrome Hero */}
       <svg
         viewBox="0 0 1440 240"
         fill="none"
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="pointer-events-none block h-[130px] sm:h-[180px] lg:h-[220px] w-full"
+        className="pointer-events-none block h-[90px] sm:h-[140px] lg:h-[180px] w-full"
       >
         <path
           d="M0 220 C 520 205, 1140 175, 1440 20 L 1440 240 L 0 240 Z"
@@ -36,10 +36,10 @@ export const CraftSection: React.FC = () => {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5 lg:sticky lg:top-28"
             >
-              <h1 className="font-sans uppercase text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.04] tracking-[0.015em] text-[#151210]">
+              <h2 className="font-sans uppercase text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.04] tracking-[0.015em] text-[#151210]">
                 <span className="block">{t.headingLine1}</span>
                 <span className="block">{t.headingLine2}</span>
-              </h1>
+              </h2>
 
               <p className="mt-7 max-w-[470px] text-[17px] sm:text-[18.5px] leading-[1.68] text-[#4e463e] font-light">
                 {language === 'en'

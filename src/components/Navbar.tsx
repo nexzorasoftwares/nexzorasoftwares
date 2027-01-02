@@ -89,7 +89,7 @@ export const Navbar: React.FC = () => {
     return pathname === href;
   };
 
-  if (pathname.startsWith('/admin')) {
+  if (pathname === '/' || pathname.startsWith('/admin')) {
     return null;
   }
 
