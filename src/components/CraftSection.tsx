@@ -10,23 +10,8 @@ export const CraftSection: React.FC = () => {
   const t = translations[language].craft;
 
   return (
-    <section className="relative z-20 bg-[#050505]">
-      {/* Sweeping White Architectural Curve Transitioning From Monochrome Hero */}
-      <svg
-        viewBox="0 0 1440 240"
-        fill="none"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="pointer-events-none block h-[90px] sm:h-[140px] lg:h-[180px] w-full"
-      >
-        <path
-          d="M0 220 C 520 205, 1140 175, 1440 20 L 1440 240 L 0 240 Z"
-          fill="#FFFFFF"
-        />
-      </svg>
-
-      <div className="bg-white text-[#171412] pt-6 sm:pt-10 pb-20 sm:pb-28">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <section className="relative z-20 bg-white text-[#171412] border-t border-[#0B0B0A]/10 pt-16 sm:pt-24 pb-20 sm:pb-28">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Sticky Heading & Editorial Copy */}
             <motion.div
@@ -130,7 +115,6 @@ export const CraftSection: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 };
