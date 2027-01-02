@@ -22,11 +22,37 @@ export const HERO_CONTENT = {
     secondary: 'SOFTWARES',
   },
   navLinks: [
+    { label: 'Home', href: '/' },
     { label: 'Services', href: '/services' },
-    { label: 'Work', href: '/projects' },
-    { label: 'Process', href: '/services/software-development' },
+    { label: 'Our Work', href: '/projects' },
+    { label: 'Our Blogs', href: '/blogs' },
     { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
+  ],
+  serviceDropdown: [
+    {
+      id: 'web-dev',
+      label: 'Web Development',
+      image: 'https://ik.imagekit.io/9nkmdolzh/md-softwares/images/software/project-saas.jpg',
+      href: '/services/web-development',
+    },
+    {
+      id: 'mobile-apps',
+      label: 'Mobile Apps',
+      image: 'https://ik.imagekit.io/9nkmdolzh/md-softwares/images/software/project-mobile.jpg',
+      href: '/services/mobile-apps',
+    },
+    {
+      id: 'ai-automation',
+      label: 'AI & Automation',
+      image: 'https://ik.imagekit.io/9nkmdolzh/md-softwares/images/software/project-ai.jpg',
+      href: '/services/ai-automation',
+    },
+    {
+      id: 'software-dev',
+      label: 'Software Development',
+      image: 'https://ik.imagekit.io/9nkmdolzh/md-softwares/images/software/engineer-desk.jpg',
+      href: '/services/software-development',
+    },
   ],
   navCta: {
     label: 'Start a project',

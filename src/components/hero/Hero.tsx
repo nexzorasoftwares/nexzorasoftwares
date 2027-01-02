@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { HERO_CONTENT } from './content';
 import { useDeviceTier } from './hooks/useDeviceTier';
 import { usePointerAndTouch } from './hooks/usePointerAndTouch';
@@ -160,6 +160,8 @@ export const Hero: React.FC = () => {
   const [isTabVisible, setIsTabVisible] = useState(true);
   const [navScrolled, setNavScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   const animRef = useRef<HeroAnimationState>({
     introGridOpacity: 1,
@@ -479,16 +481,73 @@ export const Hero: React.FC = () => {
           </Link>
 
           {/* Center Nav Links (Desktop) */}
-          <div className="hidden lg:flex items-center gap-8">
-            {HERO_CONTENT.navLinks.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="text-[13.5px] font-medium text-[#9A9A9A] hover:text-[#F5F5F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] rounded-sm px-1 py-0.5"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="hidden lg:flex items-center gap-7 xl:gap-9">
+            {HERO_CONTENT.navLinks.map((item) => {
+              if (item.href === '/services') {
+                return (
+                  <div
+                    key={item.href}
+                    className="relative"
+                    onMouseEnter={() => setServicesOpen(true)}
+                    onMouseLeave={() => setServicesOpen(false)}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setServicesOpen(false)}
+                      className={`inline-flex items-center gap-1.5 text-[14.5px] lg:text-[15px] tracking-[0.02em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] rounded-sm px-1 py-0.5 ${
+                        servicesOpen ? 'text-[#F5F5F5] font-medium' : 'text-[#9A9A9A] hover:text-[#F5F5F5]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          servicesOpen ? 'rotate-180 text-[#F5F5F5]' : ''
+                        }`}
+                      />
+                    </Link>
+
+                    {servicesOpen && (
+                      <div className="absolute left-0 top-full pt-3.5 z-50">
+                        <div className="w-[310px] rounded-2xl bg-white p-2.5 text-[#141210] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-black/5">
+                          {HERO_CONTENT.serviceDropdown.map((sub) => (
+                            <Link
+                              key={sub.id}
+                              href={sub.href}
+                              onClick={() => setServicesOpen(false)}
+                              className="group flex items-center gap-3.5 rounded-xl px-2.5 py-2.5 transition-colors duration-150 hover:bg-[#F2F1EF]"
+                            >
+                              <div className="h-11 w-16 shrink-0 overflow-hidden rounded-lg border border-black/10 bg-[#f5f4f2]">
+                                <img
+                                  src={sub.image}
+                                  alt={sub.label}
+                                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                />
+                              </div>
+                              <span className="text-[14.5px] font-medium text-[#181512] group-hover:text-black">
+                                {sub.label}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              const isHome = item.href === '/';
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-[14.5px] lg:text-[15px] tracking-[0.02em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] rounded-sm px-1 py-0.5 ${
+                    isHome ? 'text-[#F5F5F5] font-medium' : 'text-[#9A9A9A] hover:text-[#F5F5F5]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Right Outline Button + Mobile Menu Trigger */}
@@ -538,24 +597,72 @@ export const Hero: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex flex-col gap-5 py-8">
-            {HERO_CONTENT.navLinks.map((item, idx) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                style={{ fontFamily: FONT_HEADLINE }}
-                className="flex items-baseline justify-between border-b border-[rgba(255,255,255,0.08)] pb-3 text-[28px] font-semibold tracking-tight text-[#F5F5F5] hover:text-[#9A9A9A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5]"
-              >
-                <span>{item.label}</span>
-                <span
-                  style={{ fontFamily: FONT_MONO }}
-                  className="text-[11px] tracking-[0.18em] text-[#9A9A9A]"
+          <div className="flex flex-col gap-4 py-8 overflow-y-auto">
+            {HERO_CONTENT.navLinks.map((item, idx) => {
+              if (item.href === '/services') {
+                return (
+                  <div
+                    key={item.href}
+                    className="border-b border-[rgba(255,255,255,0.08)] pb-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        style={{ fontFamily: FONT_HEADLINE }}
+                        className="text-[26px] font-semibold tracking-tight text-[#F5F5F5] hover:text-[#9A9A9A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5]"
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileServicesOpen((prev) => !prev)}
+                        aria-label="Toggle Services submenu"
+                        className="p-2 text-[#9A9A9A] hover:text-[#F5F5F5]"
+                      >
+                        <ChevronDown
+                          className={`h-5 w-5 transition-transform duration-200 ${
+                            mobileServicesOpen ? 'rotate-180 text-[#F5F5F5]' : ''
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    {mobileServicesOpen && (
+                      <div className="mt-3 flex flex-col gap-2 pl-3 border-l border-[rgba(255,255,255,0.14)]">
+                        {HERO_CONTENT.serviceDropdown.map((sub) => (
+                          <Link
+                            key={sub.id}
+                            href={sub.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="py-1 text-[15px] text-[#9A9A9A] hover:text-[#F5F5F5]"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{ fontFamily: FONT_HEADLINE }}
+                  className="flex items-baseline justify-between border-b border-[rgba(255,255,255,0.08)] pb-3 text-[26px] font-semibold tracking-tight text-[#F5F5F5] hover:text-[#9A9A9A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5]"
                 >
-                  0{idx + 1}
-                </span>
-              </Link>
-            ))}
+                  <span>{item.label}</span>
+                  <span
+                    style={{ fontFamily: FONT_MONO }}
+                    className="text-[11px] tracking-[0.18em] text-[#9A9A9A]"
+                  >
+                    0{idx + 1}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
           <div className="space-y-4">
