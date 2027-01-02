@@ -499,23 +499,16 @@ export const Hero: React.FC = () => {
           aria-label="Primary Navigation"
           className="mx-auto flex h-16 sm:h-[72px] w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12"
         >
-          {/* Left Brand Wordmark */}
+          {/* Left Brand Logo */}
           <Link
             href="/"
-            className="group inline-flex items-baseline gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] rounded-sm px-1 py-0.5"
+            className="inline-flex items-center hover:opacity-85 transition-opacity shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F5F5] rounded-sm"
           >
-            <span
-              style={{ fontFamily: FONT_HEADLINE }}
-              className="text-[15px] sm:text-[17px] font-bold uppercase tracking-[0.22em] text-[#F5F5F5]"
-            >
-              {HERO_CONTENT.brand.primary}
-            </span>
-            <span
-              style={{ fontFamily: FONT_MONO }}
-              className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A]"
-            >
-              {HERO_CONTENT.brand.secondary}
-            </span>
+            <img
+              src="/images/nexzora-logo.png"
+              alt="Nexzora Softwares"
+              className="h-9 sm:h-11 w-auto object-contain"
+            />
           </Link>
 
           {/* Center Nav Links (Desktop) */}
@@ -563,20 +556,11 @@ export const Hero: React.FC = () => {
           className="fixed inset-0 z-[70] bg-[#050505] text-[#F5F5F5] flex flex-col justify-between p-6 sm:p-8 lg:hidden"
         >
           <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.12)] pb-4">
-            <div className="flex items-baseline gap-2">
-              <span
-                style={{ fontFamily: FONT_HEADLINE }}
-                className="text-[15px] font-bold uppercase tracking-[0.22em]"
-              >
-                {HERO_CONTENT.brand.primary}
-              </span>
-              <span
-                style={{ fontFamily: FONT_MONO }}
-                className="text-[9.5px] uppercase tracking-[0.18em] text-[#9A9A9A]"
-              >
-                {HERO_CONTENT.brand.secondary}
-              </span>
-            </div>
+            <img
+              src="/images/nexzora-logo.png"
+              alt="Nexzora Softwares"
+              className="h-9 w-auto object-contain"
+            />
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
