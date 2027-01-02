@@ -224,16 +224,6 @@ export default function ContactPage() {
                 </motion.button>
               </div>
 
-              <a
-                href="tel:6201069758"
-                className="mt-4 inline-flex items-center gap-2.5 text-[15px] font-semibold text-[#0B0B0A] hover:text-[#3B3E42] transition-colors"
-              >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B0B0A] text-white">
-                  <Phone className="w-3.5 h-3.5" />
-                </span>
-                <span>+91 62010 69758</span>
-              </a>
-
               <div className="mt-5 pt-4 border-t border-[#0B0B0A]/10 flex flex-wrap items-center gap-3">
                 <a
                   href="https://wa.me/916201069758"
