@@ -11,18 +11,7 @@ export const CtaSection: React.FC = () => {
   const t = translations[language].cta;
 
   return (
-    <section className="relative overflow-hidden bg-[#DFCEBC] py-28 sm:py-36 text-center">
-      <div className="absolute inset-0">
-        <img
-          src="https://ik.imagekit.io/9nkmdolzh/md-softwares/images/travertine-bg.jpg"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover opacity-90"
-        />
-        <div className="absolute inset-0 bg-[#e7d9ca]/30" />
-      </div>
-
+    <section className="relative overflow-hidden bg-white border-t border-[#E5E5E5] py-28 sm:py-36 text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -40,12 +29,7 @@ export const CtaSection: React.FC = () => {
           />
         </div>
 
-        <h2
-          className="font-sans uppercase text-[34px] sm:text-[48px] lg:text-[58px] leading-[1.04] tracking-[0.02em] text-[#b4a79b]"
-          style={{
-            textShadow: '0 1px 0 rgba(255,255,255,0.65), 0 -1px 1px rgba(95,80,68,0.28)',
-          }}
-        >
+        <h2 className="font-sans uppercase text-[34px] sm:text-[48px] lg:text-[58px] leading-[1.04] tracking-[0.02em] text-[#0B0B0A]">
           <span className="block">{t.headingLine1}</span>
           <span className="block">{t.headingLine2}</span>
         </h2>
@@ -53,7 +37,7 @@ export const CtaSection: React.FC = () => {
         <div className="mt-9">
           <Link
             href="/contact"
-            className="inline-block rounded-[4px] bg-[#141210] px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.15em] text-[#f5efe6] ring-1 ring-[#141210]/30 ring-offset-[3px] ring-offset-[#e1d2c3] transition-all duration-300 hover:bg-[#2a2521] hover:scale-[1.02]"
+            className="inline-block rounded-[4px] bg-[#0B0B0A] px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.15em] text-white ring-1 ring-[#0B0B0A]/25 ring-offset-[3px] ring-offset-white transition-all duration-300 hover:bg-[#1A1A1A] hover:scale-[1.02]"
           >
             {t.button}
           </Link>

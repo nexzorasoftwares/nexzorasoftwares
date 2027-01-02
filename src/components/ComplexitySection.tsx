@@ -38,10 +38,10 @@ const ComplexityStepCard: React.FC<StepCardProps> = ({
       style={{ opacity: cardOpacity, y: cardY }}
       className={`${offsetClass} group relative rounded-xl p-6 sm:p-7 transition-colors duration-500 will-change-transform`}
     >
-      {/* Subtle Nexzora blue-violet translucent card glass */}
+      {/* Monochrome obsidian card glass */}
       <motion.div
         style={{ opacity: fullBoxOpacity }}
-        className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-br from-[#0A1633]/70 via-[#070C1C]/50 to-[#140724]/30 border border-[#00D4FF]/15 group-hover:border-[#00D4FF]/45 transition-colors duration-500 shadow-[0_18px_45px_rgba(1,78,252,0.12)]"
+        className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-br from-[#121212]/90 via-[#0A0A0A]/85 to-[#050505]/90 border border-white/15 group-hover:border-white/40 transition-colors duration-500 shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
       />
 
       {/* Signature Left + Bottom-Left Rounded L-Stroke Architectural Trace */}
@@ -54,11 +54,11 @@ const ComplexityStepCard: React.FC<StepCardProps> = ({
       >
         <defs>
           <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#00D4FF" stopOpacity="0" />
-            <stop offset="28%" stopColor="#00D4FF" stopOpacity="0.85" />
-            <stop offset="62%" stopColor="#014EFC" stopOpacity="0.85" />
-            <stop offset="88%" stopColor="#C602FC" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#C602FC" stopOpacity="0" />
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+            <stop offset="28%" stopColor="#FFFFFF" stopOpacity="0.85" />
+            <stop offset="62%" stopColor="#FFFFFF" stopOpacity="0.55" />
+            <stop offset="88%" stopColor="#FFFFFF" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
         </defs>
         <motion.path
@@ -74,11 +74,11 @@ const ComplexityStepCard: React.FC<StepCardProps> = ({
 
       {/* Card Typography */}
       <div className="relative z-10 flex items-start gap-3 text-[18px] sm:text-[19px] font-medium text-white leading-[1.3]">
-        <span className="text-[#00D4FF] font-semibold tabular-nums pt-[1px]">{num}</span>
+        <span className="text-white font-semibold tabular-nums pt-[1px]">{num}</span>
         <h3>{title}</h3>
       </div>
 
-      <p className="relative z-10 mt-4 text-[15.5px] sm:text-[16px] leading-[1.6] text-[#A8B4CA] group-hover:text-[#D9E5F8] transition-colors duration-300">
+      <p className="relative z-10 mt-4 text-[15.5px] sm:text-[16px] leading-[1.6] text-[#9A9A9A] group-hover:text-[#E5E5E5] transition-colors duration-300">
         {desc}
       </p>
     </motion.div>
@@ -99,7 +99,7 @@ export const ComplexitySection: React.FC = () => {
   return (
     <section
       ref={containerRef}
-      className="emerald-satin-bg text-white border-t border-white/5 lg:min-h-[165vh] overflow-x-clip"
+      className="emerald-satin-bg text-[#F5F5F5] border-t border-white/10 lg:min-h-[165vh] overflow-x-clip"
     >
       <div className="lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-center py-24 sm:py-28">
         <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8">
@@ -138,13 +138,13 @@ export const ComplexitySection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: idx * 0.08 }}
-                className="relative rounded-xl border border-[#00D4FF]/20 bg-gradient-to-br from-[#0A1633]/75 via-[#070C1C]/55 to-[#140724]/35 p-6"
+                className="relative rounded-xl border border-white/15 bg-gradient-to-br from-[#121212]/90 via-[#0A0A0A]/85 to-[#050505]/90 p-6"
               >
                 <div className="flex items-start gap-3 text-[18px] sm:text-[19px] font-medium text-white leading-[1.3]">
-                  <span className="text-[#00D4FF] font-semibold tabular-nums">{step.num}</span>
+                  <span className="text-white font-semibold tabular-nums">{step.num}</span>
                   <h3>{step.title}</h3>
                 </div>
-                <p className="mt-3.5 text-[15.5px] sm:text-[16px] leading-[1.6] text-[#A8B4CA]">{step.desc}</p>
+                <p className="mt-3.5 text-[15.5px] sm:text-[16px] leading-[1.6] text-[#9A9A9A]">{step.desc}</p>
               </motion.div>
             ))}
           </div>

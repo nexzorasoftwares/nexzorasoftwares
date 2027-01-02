@@ -38,18 +38,18 @@ export const Footer: React.FC = () => {
   const visibleSocialLinks = socialLinks.filter((item) => item.visible);
 
   return (
-    <footer className="relative z-30 bg-[#05070F] text-white pt-16 sm:pt-20 pb-8 border-t border-white/[0.08] overflow-hidden">
-      {/* Subtle Nexzora ambient radial glows & top accent line */}
+    <footer className="relative z-30 bg-[#050505] text-[#F5F5F5] pt-16 sm:pt-20 pb-8 border-t border-white/[0.12] overflow-hidden">
+      {/* Subtle monochrome top accent line & studio glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00D4FF]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 55% 60% at 15% 18%, rgba(0, 212, 255, 0.08), transparent 65%), radial-gradient(ellipse 50% 55% at 85% 22%, rgba(166, 2, 245, 0.08), transparent 65%)',
+            'radial-gradient(ellipse 55% 60% at 15% 18%, rgba(255, 255, 255, 0.04), transparent 65%), radial-gradient(ellipse 50% 55% at 85% 22%, rgba(255, 255, 255, 0.03), transparent 65%)',
         }}
       />
 
@@ -65,16 +65,16 @@ export const Footer: React.FC = () => {
               />
             </Link>
 
-            <p className="mt-5 max-w-[370px] text-[15px] sm:text-[15.5px] leading-[1.68] text-[#A4B0C4]">
+            <p className="mt-5 max-w-[370px] text-[15px] sm:text-[15.5px] leading-[1.68] text-[#9A9A9A]">
               {t.footer.tagline}
             </p>
 
             <div className="mt-7 flex flex-col gap-3 max-w-[340px]">
               <a
                 href="mailto:nexzorasoftwares@gmail.com"
-                className="group flex items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-2.5 text-[14.5px] sm:text-[15px] text-[#DCE3F0] transition-all duration-200 hover:border-[#00D4FF]/40 hover:bg-[#0A1328]/70 hover:text-white"
+                className="group flex items-center gap-3.5 rounded-xl border border-white/[0.12] bg-[#0E0E0E] px-3.5 py-2.5 text-[14.5px] sm:text-[15px] text-[#E5E5E5] transition-all duration-200 hover:border-white/40 hover:bg-[#161616] hover:text-white"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#00D4FF]/25 bg-[#091229] text-[#00D4FF] transition-all duration-200 group-hover:border-[#00D4FF]/60 group-hover:shadow-[0_0_16px_rgba(0,212,255,0.22)]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/[0.06] text-white transition-all duration-200 group-hover:border-white/60 group-hover:bg-white group-hover:text-[#050505]">
                   <Mail className="h-4 w-4" />
                 </span>
                 <span className="truncate">nexzorasoftwares@gmail.com</span>
@@ -82,9 +82,9 @@ export const Footer: React.FC = () => {
 
               <a
                 href="tel:6201069758"
-                className="group flex items-center gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-2.5 text-[14.5px] sm:text-[15px] text-[#DCE3F0] transition-all duration-200 hover:border-[#00D4FF]/40 hover:bg-[#0A1328]/70 hover:text-white"
+                className="group flex items-center gap-3.5 rounded-xl border border-white/[0.12] bg-[#0E0E0E] px-3.5 py-2.5 text-[14.5px] sm:text-[15px] text-[#E5E5E5] transition-all duration-200 hover:border-white/40 hover:bg-[#161616] hover:text-white"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#00D4FF]/25 bg-[#091229] text-[#00D4FF] transition-all duration-200 group-hover:border-[#00D4FF]/60 group-hover:shadow-[0_0_16px_rgba(0,212,255,0.22)]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/[0.06] text-white transition-all duration-200 group-hover:border-white/60 group-hover:bg-white group-hover:text-[#050505]">
                   <Phone className="h-4 w-4" />
                 </span>
                 <span>+91 62010 69758</span>
@@ -98,34 +98,34 @@ export const Footer: React.FC = () => {
               <h4 className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-white">
                 {t.footer.menu}
               </h4>
-              <ul className="space-y-3 text-[15px] text-[#B8C2D4]">
+              <ul className="space-y-3 text-[15px] text-[#9A9A9A]">
                 <li>
-                  <Link href="/" className="hover:text-[#00D4FF] transition-colors">
+                  <Link href="/" className="hover:text-white transition-colors">
                     {t.nav.home}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-[#00D4FF] transition-colors">
+                  <Link href="/services" className="hover:text-white transition-colors">
                     {t.nav.services}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/projects" className="hover:text-[#00D4FF] transition-colors">
+                  <Link href="/projects" className="hover:text-white transition-colors">
                     {t.nav.work}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blogs" className="hover:text-[#00D4FF] transition-colors">
+                  <Link href="/blogs" className="hover:text-white transition-colors">
                     {language === 'en' ? 'Our Blogs' : 'I Nostri Blog'}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about" className="hover:text-[#00D4FF] transition-colors">
+                  <Link href="/about" className="hover:text-white transition-colors">
                     {t.nav.about}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-[#00D4FF] transition-colors">
+                  <Link href="/contact" className="hover:text-white transition-colors">
                     {language === 'en' ? 'Contact' : 'Contatti'}
                   </Link>
                 </li>
@@ -136,14 +136,14 @@ export const Footer: React.FC = () => {
               <h4 className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-white">
                 {t.footer.legal}
               </h4>
-              <ul className="space-y-3 text-[15px] text-[#B8C2D4]">
+              <ul className="space-y-3 text-[15px] text-[#9A9A9A]">
                 <li>
-                  <Link href="/privacy-policy" className="hover:text-[#00D4FF] transition-colors">
+                  <Link href="/privacy-policy" className="hover:text-white transition-colors">
                     {t.footer.privacy}
                   </Link>
                 </li>
                 <li>
-                  <Link href="/cookie-policy" className="hover:text-[#00D4FF] transition-colors">
+                  <Link href="/cookie-policy" className="hover:text-white transition-colors">
                     {t.footer.cookies}
                   </Link>
                 </li>
@@ -155,16 +155,16 @@ export const Footer: React.FC = () => {
                 <h4 className="mb-5 text-[11.5px] font-bold uppercase tracking-[0.2em] text-white">
                   {t.footer.social}
                 </h4>
-                <ul className="space-y-3 text-[15px] text-[#B8C2D4]">
+                <ul className="space-y-3 text-[15px] text-[#9A9A9A]">
                   {visibleSocialLinks.map((item) => (
                     <li key={item.id}>
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="group inline-flex items-center gap-2.5 hover:text-[#00D4FF] transition-colors"
+                        className="group inline-flex items-center gap-2.5 hover:text-white transition-colors"
                       >
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#A4B0C4] transition-colors group-hover:border-[#00D4FF]/45 group-hover:text-[#00D4FF]">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.04] text-[#9A9A9A] transition-colors group-hover:border-white/45 group-hover:text-white">
                           <SocialIcon icon={item.icon} />
                         </span>
                         <span>{item.label}</span>
@@ -178,7 +178,7 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-[#7D899E]">
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 pt-6 border-t border-white/[0.1] flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-[#8A8A8A]">
         <span>{t.footer.copyright}</span>
         <span>{t.footer.credit}</span>
       </div>

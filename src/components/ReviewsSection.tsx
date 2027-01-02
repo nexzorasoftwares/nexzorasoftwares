@@ -109,26 +109,26 @@ const ReviewCard3D: React.FC<ReviewCard3DProps> = ({ review, language }) => {
       <article
         style={{
           boxShadow:
-            '0 18px 36px -14px rgba(32,22,12,0.14), 0 8px 16px -8px rgba(32,22,12,0.08), inset 0 1px 0 rgba(255,255,255,0.95)',
+            '0 18px 36px -14px rgba(0,0,0,0.10), 0 8px 16px -8px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,1)',
         }}
-        className="group relative h-full rounded-2xl border border-[#dfd4c5] border-b-[5px] border-r-[3px] border-b-[#cabaa5] border-r-[#d5c6b3] bg-gradient-to-br from-[#FFFDF9] via-[#FAF7F2] to-[#EFE8DC] p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 ease-out hover:-translate-y-1.5"
+        className="group relative h-full rounded-2xl border border-[#E5E5E5] bg-white p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 ease-out hover:-translate-y-1.5"
       >
         <div className="relative">
           <div className="flex items-center justify-between mb-6">
-            <div className="inline-flex items-center gap-1 rounded-full bg-white/85 px-3 py-1.5 shadow-[0_3px_10px_rgba(30,22,14,0.08)] border border-[#e7ddd0] text-[#C49A6C]">
+            <div className="inline-flex items-center gap-1 rounded-full bg-[#0B0B0A] px-3 py-1.5 text-white">
               {Array.from({ length: review.rating }).map((_, i) => (
                 <Star key={i} size={13} className="fill-current" />
               ))}
             </div>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f3ece1] border border-[#e2d7c7]">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5F5F5] border border-[#E5E5E5]">
               <Quote
                 size={15}
-                className="text-[#b5a38d] group-hover:text-[#8a755c] transition-colors"
+                className="text-[#737373] group-hover:text-[#0B0B0A] transition-colors"
               />
             </div>
           </div>
 
-          <p className="text-[16px] sm:text-[16.5px] leading-[1.68] text-[#2b2621] font-normal">
+          <p className="text-[16px] sm:text-[16.5px] leading-[1.68] text-[#171717] font-normal">
             “{language === 'en' ? review.quoteEn : review.quoteIt}”
           </p>
         </div>
@@ -288,7 +288,7 @@ export const ReviewsSection: React.FC = () => {
   };
 
   return (
-    <section className="relative bg-white text-[#141210] pt-20 pb-14 sm:pt-24 sm:pb-16 border-t border-[#ebe4dc] overflow-hidden">
+    <section className="relative bg-white text-[#0B0B0A] pt-20 pb-14 sm:pt-24 sm:pb-16 border-t border-[#E5E5E5] overflow-hidden">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
           <motion.h2
@@ -311,14 +311,14 @@ export const ReviewsSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="inline-flex items-center gap-3 self-start sm:self-auto rounded-full border border-[#dfd4c5] border-b-[3px] border-b-[#c9b9a3] bg-gradient-to-b from-white to-[#FAF7F2] px-4 py-2 shadow-[0_8px_20px_rgba(30,22,14,0.08)]"
+            className="inline-flex items-center gap-3 self-start sm:self-auto rounded-full border border-[#E5E5E5] bg-white px-4 py-2 shadow-[0_8px_20px_rgba(0,0,0,0.06)]"
           >
-            <div className="flex items-center gap-1 text-[#C49A6C]" aria-label="5 out of 5 stars">
+            <div className="flex items-center gap-1 text-[#0B0B0A]" aria-label="5 out of 5 stars">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} size={14} className="fill-current" />
               ))}
             </div>
-            <span className="text-[12.5px] font-medium tracking-[0.04em] text-[#2b2621]">
+            <span className="text-[12.5px] font-medium tracking-[0.04em] text-[#0B0B0A]">
               5.0 {language === 'en' ? '· 40+ Platforms Delivered' : '· 40+ Piattaforme Consegnate'}
             </span>
           </motion.div>
