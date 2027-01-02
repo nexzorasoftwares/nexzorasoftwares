@@ -54,7 +54,7 @@ const DesktopStageCard: React.FC<StageCardProps> = ({
       style={{ opacity, y, scale }}
       className={`absolute ${positionClass} w-[28.5%] will-change-transform`}
     >
-      <div className="group relative rounded-2xl border border-white/[0.12] bg-[#111513]/95 p-5 xl:p-6 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.48)] transition-colors duration-300 hover:border-[#00D4FF]/55">
+      <div className="group relative rounded-2xl border border-white/[0.12] bg-[#0E0E0E]/95 p-5 xl:p-6 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.48)] transition-colors duration-300 hover:border-white/45">
         {/* Subtle top rim highlight */}
         <div
           aria-hidden="true"
@@ -62,10 +62,10 @@ const DesktopStageCard: React.FC<StageCardProps> = ({
         />
 
         <div className="flex items-center justify-between gap-3 mb-3.5">
-          <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#008AE6] via-[#014EFC] to-[#A602F5] px-3 py-1 font-sans tabular-nums text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(1,78,252,0.35)]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 font-sans tabular-nums text-[11px] font-bold text-[#050505]">
             {wf.step}
           </span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#00D4FF] transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] text-white transition-transform duration-300 group-hover:scale-105">
             <Icon className="h-4 w-4" strokeWidth={1.8} />
           </span>
         </div>
@@ -74,7 +74,7 @@ const DesktopStageCard: React.FC<StageCardProps> = ({
           {language === 'en' ? wf.titleEn : wf.titleIt}
         </h3>
 
-        <p className="mt-2 text-[13px] xl:text-[13.5px] leading-[1.6] text-[#A8B0AC] font-light">
+        <p className="mt-2 text-[13px] xl:text-[13.5px] leading-[1.6] text-[#9A9A9A] font-light">
           {language === 'en' ? wf.descEn : wf.descIt}
         </p>
       </div>
@@ -112,7 +112,7 @@ export const DeliveryProcessFlow: React.FC<DeliveryProcessFlowProps> = ({
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#080A09] text-white py-20 sm:py-28 border-y border-white/[0.08] overflow-x-clip"
+      className="relative bg-[#050505] text-[#F5F5F5] py-20 sm:py-28 border-y border-white/[0.1] overflow-x-clip"
     >
       {/* Ambient Dark Editorial Radial Glow */}
       <div
@@ -120,20 +120,20 @@ export const DeliveryProcessFlow: React.FC<DeliveryProcessFlowProps> = ({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 65% 50% at 50% 45%, rgba(1,78,252,0.10) 0%, rgba(166,2,245,0.12) 45%, transparent 78%)',
+            'radial-gradient(ellipse 65% 50% at 50% 45%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 45%, transparent 78%)',
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="mb-14 sm:mb-16 max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#00D4FF] mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-3.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-white/90 mb-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" />
             <span>{language === 'en' ? 'DELIVERY PROCESS' : 'PROCESSO DI SVILUPPO'}</span>
           </p>
           <h2 className="font-sans font-semibold text-[30px] sm:text-[40px] lg:text-[44px] leading-[1.08] tracking-[-0.025em] text-white">
             {language === 'en' ? 'How we build & ship' : 'Come progettiamo e rilasciamo'}
           </h2>
-          <p className="mt-3 text-[15px] leading-[1.65] text-[#9FA8A3] font-light">
+          <p className="mt-3 text-[15px] leading-[1.65] text-[#9A9A9A] font-light">
             {language === 'en'
               ? 'Every release follows a transparent, milestone-driven path from initial wireframes to global launch.'
               : 'Ogni rilascio segue un percorso trasparente per milestone, dai primi wireframe al lancio globale.'}
@@ -152,9 +152,9 @@ export const DeliveryProcessFlow: React.FC<DeliveryProcessFlowProps> = ({
           >
             <defs>
               <linearGradient id="flowPathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#00D4FF" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#014EFC" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#C602FC" stopOpacity="0.85" />
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+                <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.45" />
               </linearGradient>
             </defs>
 
@@ -193,7 +193,7 @@ export const DeliveryProcessFlow: React.FC<DeliveryProcessFlowProps> = ({
             <motion.path
               d="M 553 160 L 560 171 L 567 160"
               style={{ opacity: arrow1Opacity }}
-              stroke="#00D4FF"
+              stroke="#FFFFFF"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -211,7 +211,7 @@ export const DeliveryProcessFlow: React.FC<DeliveryProcessFlowProps> = ({
             <motion.path
               d="M 842 425 L 853 432 L 842 439"
               style={{ opacity: arrow2Opacity }}
-              stroke="#014EFC"
+              stroke="#FFFFFF"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -229,7 +229,7 @@ export const DeliveryProcessFlow: React.FC<DeliveryProcessFlowProps> = ({
             <motion.path
               d="M 526 575 L 515 582 L 526 589"
               style={{ opacity: arrow3Opacity }}
-              stroke="#C602FC"
+              stroke="#FFFFFF"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -250,7 +250,7 @@ export const DeliveryProcessFlow: React.FC<DeliveryProcessFlowProps> = ({
         </div>
 
         {/* Mobile / Tablet: Clean Vertical Staggered Timeline */}
-        <div className="lg:hidden relative pl-7 space-y-6 before:absolute before:left-[11px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-[#00D4FF] before:via-[#014EFC] before:to-transparent">
+        <div className="lg:hidden relative pl-7 space-y-6 before:absolute before:left-[11px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-white/75 before:via-white/30 before:to-transparent">
           {workflow.map((wf, idx) => {
             const Icon = STEP_ICONS[idx] || Rocket;
             return (
@@ -260,19 +260,19 @@ export const DeliveryProcessFlow: React.FC<DeliveryProcessFlowProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: idx * 0.08 }}
-                className="relative rounded-2xl border border-white/[0.12] bg-[#111513]/95 p-5"
+                className="relative rounded-2xl border border-white/[0.12] bg-[#0E0E0E]/95 p-5"
               >
-                <span className="absolute -left-[25px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#080A09] bg-[#00D4FF]" />
+                <span className="absolute -left-[25px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#050505] bg-white" />
                 <div className="flex items-center justify-between mb-3">
-                  <span className="rounded-full bg-gradient-to-r from-[#008AE6] via-[#014EFC] to-[#A602F5] px-2.5 py-0.5 font-sans tabular-nums text-[11px] font-bold text-white">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 font-sans tabular-nums text-[11px] font-bold text-[#050505]">
                     {wf.step}
                   </span>
-                  <Icon className="h-4 w-4 text-[#00D4FF]" strokeWidth={1.8} />
+                  <Icon className="h-4 w-4 text-white" strokeWidth={1.8} />
                 </div>
                 <h3 className="text-[16.5px] font-semibold text-white">
                   {language === 'en' ? wf.titleEn : wf.titleIt}
                 </h3>
-                <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#A8B0AC] font-light">
+                <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#9A9A9A] font-light">
                   {language === 'en' ? wf.descEn : wf.descIt}
                 </p>
               </motion.div>

@@ -10,7 +10,7 @@ export const CraftSection: React.FC = () => {
   const t = translations[language].craft;
 
   return (
-    <section className="relative z-20 bg-white text-[#171412] border-t border-[#0B0B0A]/10 pt-16 sm:pt-24 pb-20 sm:pb-28">
+    <section className="relative z-20 bg-white text-[#0B0B0A] border-t border-[#E5E5E5] pt-16 sm:pt-24 pb-20 sm:pb-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Sticky Heading & Editorial Copy */}
@@ -21,12 +21,12 @@ export const CraftSection: React.FC = () => {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5 lg:sticky lg:top-28"
             >
-              <h2 className="font-sans uppercase text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.04] tracking-[0.015em] text-[#151210]">
+              <h2 className="font-sans uppercase text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.04] tracking-[0.015em] text-[#0B0B0A]">
                 <span className="block">{t.headingLine1}</span>
                 <span className="block">{t.headingLine2}</span>
               </h2>
 
-              <p className="mt-7 max-w-[470px] text-[17px] sm:text-[18.5px] leading-[1.68] text-[#4e463e] font-light">
+              <p className="mt-7 max-w-[470px] text-[17px] sm:text-[18.5px] leading-[1.68] text-[#525252] font-light">
                 {language === 'en'
                   ? 'At Nexzora Softwares, every platform begins with architectural clarity. We unite clean TypeScript engineering, thoughtful product design, and cloud-native infrastructure to build software that scales effortlessly.'
                   : 'In Nexzora Softwares ogni piattaforma nasce dalla chiarezza architetturale. Uniamo ingegneria TypeScript, design di prodotto e infrastruttura cloud-native per creare software scalabile.'}
@@ -40,13 +40,13 @@ export const CraftSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
-                className="rounded-xl border border-[#e3dbd0] bg-[#FAF7F2] p-7 sm:p-8 flex flex-col justify-between shadow-[0_6px_24px_rgba(30,22,14,0.04)]"
+                className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-7 sm:p-8 flex flex-col justify-between shadow-[0_6px_24px_rgba(0,0,0,0.04)]"
               >
                 <div className="mb-5">
-                  <h3 className="text-[22px] sm:text-[25px] font-medium text-[#1b1714] tracking-[-0.01em]">
+                  <h3 className="text-[22px] sm:text-[25px] font-medium text-[#0B0B0A] tracking-[-0.01em]">
                     {t.card2Title}
                   </h3>
-                  <p className="mt-2.5 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#524a42]">{t.card2Desc}</p>
+                  <p className="mt-2.5 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#525252]">{t.card2Desc}</p>
                 </div>
                 <div className="overflow-hidden rounded-lg aspect-[16/8.2]">
                   <img
@@ -64,13 +64,13 @@ export const CraftSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.7, delay: 0.18 }}
-                className="rounded-xl border border-[#e3dbd0] bg-[#FAF7F2] p-7 sm:p-8 flex flex-col justify-between shadow-[0_6px_24px_rgba(30,22,14,0.04)]"
+                className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-7 sm:p-8 flex flex-col justify-between shadow-[0_6px_24px_rgba(0,0,0,0.04)]"
               >
                 <div className="mb-5">
-                  <h3 className="text-[22px] sm:text-[25px] font-medium text-[#1b1714] tracking-[-0.01em]">
+                  <h3 className="text-[22px] sm:text-[25px] font-medium text-[#0B0B0A] tracking-[-0.01em]">
                     {t.card3Title}
                   </h3>
-                  <p className="mt-2.5 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#524a42]">{t.card3Desc}</p>
+                  <p className="mt-2.5 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#525252]">{t.card3Desc}</p>
                 </div>
                 <div className="overflow-hidden rounded-lg aspect-[16/8.2]">
                   <img
@@ -88,15 +88,15 @@ export const CraftSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.7, delay: 0.24 }}
-                className="rounded-xl border border-[#e3dbd0] bg-[#FAF7F2] p-7 sm:p-8 flex flex-col justify-between shadow-[0_6px_24px_rgba(30,22,14,0.04)]"
+                className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-7 sm:p-8 flex flex-col justify-between shadow-[0_6px_24px_rgba(0,0,0,0.04)]"
               >
                 <div className="mb-5">
-                  <h3 className="text-[22px] sm:text-[25px] font-medium text-[#1b1714] tracking-[-0.01em]">
+                  <h3 className="text-[22px] sm:text-[25px] font-medium text-[#0B0B0A] tracking-[-0.01em]">
                     {language === 'en'
                       ? 'Resilient cloud & zero-trust scale'
                       : 'Cloud resiliente e sicurezza zero-trust'}
                   </h3>
-                  <p className="mt-2.5 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#524a42]">
+                  <p className="mt-2.5 text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#525252]">
                     {language === 'en'
                       ? 'Multi-region failover, automated observability, and end-to-end encrypted pipelines keep mission-critical software online 24/7.'
                       : 'Failover multi-regione, osservabilità automatizzata e pipeline cifrate mantengono i sistemi critici sempre attivi 24/7.'}

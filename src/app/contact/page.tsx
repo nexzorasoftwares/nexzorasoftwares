@@ -206,7 +206,7 @@ export default function ContactPage() {
                   whileTap={{ scale: 0.94 }}
                   className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] font-semibold transition-all duration-200 ${
                     copiedEmail
-                      ? 'border-emerald-600/35 bg-emerald-50 text-emerald-700'
+                      ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white'
                       : 'border-[#0B0B0A]/15 bg-[#FAFAFA] text-[#0B0B0A] hover:border-[#0B0B0A] hover:bg-white'
                   }`}
                 >
@@ -367,9 +367,9 @@ export default function ContactPage() {
                       initial={{ scale: 0.6, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.08 }}
-                      className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-emerald-600/25 bg-emerald-50"
+                      className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-[#0B0B0A]/15 bg-[#FAFAFA]"
                     >
-                      <CheckCircle2 className="w-8 h-8 text-emerald-600" />
+                      <CheckCircle2 className="w-8 h-8 text-[#0B0B0A]" />
                     </motion.div>
 
                     <span className="inline-block rounded-full border border-[#0B0B0A]/15 bg-[#FAFAFA] px-3.5 py-1 font-sans tabular-nums text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0B0B0A] mb-4">
@@ -575,7 +575,7 @@ export default function ContactPage() {
                   <span className="font-sans tabular-nums text-[12px] font-bold uppercase tracking-[0.2em] text-[#0B0B0A] bg-white border border-[#0B0B0A]/15 px-3 py-1 rounded-full">
                     {item.step}
                   </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#525252]">
                     {language === 'en' ? item.metaEn : item.metaIt}
                   </span>
                 </div>

@@ -212,15 +212,15 @@ const WheelOrbitNode: React.FC<WheelOrbitNodeProps> = ({
         onClick={() => onSelect(idx)}
         className={`group flex items-center gap-2.5 whitespace-nowrap rounded-full border pl-2 pr-4 py-1.5 text-[13px] font-medium transition-colors transition-shadow duration-300 ${
           isActive
-            ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_14px_34px_rgba(11,11,10,0.22)] ring-2 ring-[#00D4FF]/80 scale-[1.06]'
+            ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white shadow-[0_14px_34px_rgba(11,11,10,0.22)] ring-2 ring-black/20 scale-[1.06]'
             : 'border-[#0B0B0A]/12 bg-white/95 text-[#0B0B0A] shadow-[0_8px_22px_rgba(11,11,10,0.07)] backdrop-blur-md hover:border-[#0B0B0A]/45 hover:shadow-[0_12px_28px_rgba(11,11,10,0.12)]'
         }`}
       >
         <span
           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
             isActive
-              ? 'bg-gradient-to-br from-[#008AE6] via-[#014EFC] to-[#A602F5] text-white'
-              : 'bg-[#F3F4F6] text-[#0B0B0A] group-hover:bg-[#014EFC]/15'
+              ? 'bg-white text-[#050505]'
+              : 'bg-[#F3F4F6] text-[#0B0B0A] group-hover:bg-[#E5E5E5]'
           }`}
         >
           <Icon className="h-3.5 w-3.5" strokeWidth={2} />
@@ -320,7 +320,7 @@ export const WebSolutionsWheel: React.FC = () => {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 82% 52%, rgba(1,78,252,0.11) 0%, rgba(11,11,10,0.025) 36%, transparent 64%)',
+              'radial-gradient(circle at 82% 52%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.02) 36%, transparent 64%)',
           }}
         />
 
@@ -330,7 +330,7 @@ export const WebSolutionsWheel: React.FC = () => {
               {/* Left Column: Dynamic Editorial Copy for Active Wheel Sector */}
               <div className="lg:col-span-6 xl:col-span-5 z-20">
                 <p className="inline-flex items-center gap-2 rounded-full border border-[#0B0B0A]/12 bg-[#FAFAFA] px-3.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#0B0B0A]/70 mb-5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#014EFC] ring-2 ring-[#0B0B0A]/20" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0B0B0A] ring-2 ring-[#0B0B0A]/20" />
                   <span>
                     {language === 'en' ? 'INDUSTRIES & WEB SOLUTIONS' : 'SETTORI & SOLUZIONI WEB'}
                   </span>
@@ -366,7 +366,7 @@ export const WebSolutionsWheel: React.FC = () => {
                     transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <div className="flex items-center gap-3 mb-4">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B0B0A] text-[#00D4FF] shadow-[0_8px_20px_rgba(11,11,10,0.16)]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B0B0A] text-white shadow-[0_8px_20px_rgba(11,11,10,0.16)]">
                         <ActiveIcon className="h-5 w-5" strokeWidth={1.85} />
                       </span>
                       <span className="font-sans tabular-nums text-[12px] font-semibold tracking-[0.14em] text-[#0B0B0A]/55">
@@ -497,8 +497,8 @@ export const WebSolutionsWheel: React.FC = () => {
                             y1={y1}
                             x2={x2}
                             y2={y2}
-                            stroke="#014EFC"
-                            strokeOpacity="0.72"
+                            stroke="#0B0B0A"
+                            strokeOpacity="0.22"
                             strokeWidth="6"
                             strokeLinecap="round"
                           />
@@ -516,7 +516,7 @@ export const WebSolutionsWheel: React.FC = () => {
                           cx={x1}
                           cy={y1}
                           r={isActive ? 4 : 2.5}
-                          fill={isActive ? '#014EFC' : '#0B0B0A'}
+                          fill="#0B0B0A"
                           fillOpacity={isActive ? 1 : 0.28}
                         />
                       </g>
@@ -538,8 +538,8 @@ export const WebSolutionsWheel: React.FC = () => {
                     cy={CENTER}
                     r={HUB_RADIUS}
                     fill="url(#hubCoreGrad)"
-                    stroke="#00D4FF"
-                    strokeOpacity="0.55"
+                    stroke="#FFFFFF"
+                    strokeOpacity="0.65"
                     strokeWidth="2"
                   />
                   <circle
@@ -556,7 +556,7 @@ export const WebSolutionsWheel: React.FC = () => {
                     cx={CENTER}
                     cy={CENTER}
                     r="16"
-                    fill="#014EFC"
+                    fill="#FFFFFF"
                     fillOpacity="0.92"
                   />
                 </svg>

@@ -32,7 +32,7 @@ export const ServicesHeroReveal: React.FC = () => {
       <div className="mt-6">
         <Link
           href="/contact"
-          className="group inline-flex items-center gap-2.5 rounded-full bg-[#0B0B0A] px-6 py-3 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#F5EFE6] transition-all duration-300 hover:bg-[#1E1C18] hover:scale-[1.02] shadow-[0_10px_24px_rgba(11,11,10,0.16)]"
+          className="group inline-flex items-center gap-2.5 rounded-full bg-[#0B0B0A] px-6 py-3 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:bg-[#1E1E1E] hover:scale-[1.02] shadow-[0_10px_24px_rgba(11,11,10,0.16)]"
         >
           <span>{language === 'en' ? 'Start a Project' : 'Inizia un Progetto'}</span>
         </Link>

@@ -173,7 +173,7 @@ const WorldDotMap: React.FC<{ language: 'en' | 'it' }> = ({ language }) => {
               cx={d.x}
               cy={d.y}
               r={d.highlighted ? 2.15 : 1.75}
-              fill={d.highlighted ? '#1C1714' : '#968B81'}
+              fill={d.highlighted ? '#0B0B0A' : '#A3A3A3'}
               fillOpacity={d.highlighted ? 0.88 : 0.55}
               className="cursor-pointer transition-opacity duration-200 hover:fill-opacity-100"
               onMouseEnter={() => {
@@ -185,15 +185,15 @@ const WorldDotMap: React.FC<{ language: 'en' | 'it' }> = ({ language }) => {
             />
           ))}
 
-          {/* Milan HQ Terracotta Pin */}
+          {/* HQ Pin */}
           <g transform="translate(502, 146)">
-            <circle r="9" fill="#B84B27" fillOpacity="0.22" />
-            <circle r="4" fill="#B84B27" />
+            <circle r="9" fill="#0B0B0A" fillOpacity="0.2" />
+            <circle r="4" fill="#0B0B0A" />
           </g>
         </svg>
 
         <div className="mt-4 flex justify-center">
-          <span className="inline-block rounded-[4px] border border-[#a99d93]/70 bg-[#cfc4b9]/65 px-4 py-1.5 text-[11px] uppercase tracking-[0.14em] text-[#2b2520]">
+          <span className="inline-block rounded-[4px] border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-1.5 text-[11px] uppercase tracking-[0.14em] text-[#0B0B0A]">
             {activeHub}
           </span>
         </div>
@@ -264,7 +264,7 @@ export const AboutMetricsAndMap: React.FC = () => {
         };
 
   return (
-    <section className="bg-[#C4B8AE] text-[#141210] pt-28 sm:pt-32 pb-20 sm:pb-28 overflow-hidden">
+    <section className="bg-white text-[#0B0B0A] pt-28 sm:pt-32 pb-20 sm:pb-28 overflow-hidden">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         {/* Top About Hero Split: Text + CTA Left, Transparent Workstation Cutout Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8">
@@ -274,22 +274,22 @@ export const AboutMetricsAndMap: React.FC = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#4b443e]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#525252]">
               {heroCopy.eyebrow}
             </p>
 
-            <h1 className="mt-3 font-sans font-bold uppercase text-[34px] sm:text-[42px] lg:text-[46px] leading-[1.06] tracking-[-0.02em] text-[#110f0d]">
+            <h1 className="mt-3 font-sans font-bold uppercase text-[34px] sm:text-[42px] lg:text-[46px] leading-[1.06] tracking-[-0.02em] text-[#0B0B0A]">
               {heroCopy.title}
             </h1>
 
-            <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.68] text-[#352f2a] max-w-[490px]">
+            <p className="mt-5 text-[16px] sm:text-[17px] leading-[1.68] text-[#404040] max-w-[490px]">
               {heroCopy.desc}
             </p>
 
             <div className="mt-8">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#110f0d] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.16em] text-white shadow-[0_12px_28px_rgba(17,15,13,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#24201c]"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#0B0B0A] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.16em] text-white shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1E1E1E]"
               >
                 <span>{heroCopy.cta}</span>
               </Link>
@@ -305,7 +305,7 @@ export const AboutMetricsAndMap: React.FC = () => {
             <img
               src="https://ik.imagekit.io/9nkmdolzh/md-softwares/images/about/nexzora-workstation.png"
               alt="Nexzora Softwares Studio Workstation"
-              className="w-full max-w-[740px] h-auto object-contain drop-shadow-[0_24px_38px_rgba(20,16,12,0.2)]"
+              className="w-full max-w-[740px] h-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.18)]"
             />
           </motion.div>
         </div>
@@ -319,15 +319,15 @@ export const AboutMetricsAndMap: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65, delay: idx * 0.1 }}
-              className="rounded-lg border border-[#a99d93]/70 bg-[#c9bdb3]/50 p-7 sm:p-9 flex flex-col justify-between min-h-[220px]"
+              className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-7 sm:p-9 flex flex-col justify-between min-h-[220px]"
             >
-              <div className="font-sans text-[48px] sm:text-[56px] leading-none text-[#110f0d] tracking-tight">
+              <div className="font-sans text-[48px] sm:text-[56px] leading-none text-[#0B0B0A] tracking-tight">
                 <AnimatedCounter target={m.value} suffix={m.suffix} />
               </div>
 
               <div className="mt-10">
-                <h2 className="text-[17px] sm:text-[18px] font-semibold text-[#181512]">{m.title}</h2>
-                <p className="mt-2.5 text-[15.5px] sm:text-[16px] leading-[1.6] text-[#4b443e]">{m.desc}</p>
+                <h2 className="text-[17px] sm:text-[18px] font-semibold text-[#0B0B0A]">{m.title}</h2>
+                <p className="mt-2.5 text-[15.5px] sm:text-[16px] leading-[1.6] text-[#525252]">{m.desc}</p>
               </div>
             </motion.div>
           ))}

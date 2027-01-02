@@ -531,7 +531,7 @@ export const ProjectsArchiveClient: React.FC<{
                     }`}
                   >
                     <Icon
-                      className={`h-4 w-4 ${isSelected ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/65'}`}
+                      className={`h-4 w-4 ${isSelected ? 'text-white' : 'text-[#0B0B0A]/65'}`}
                     />
                     <span>{language === 'en' ? btn.labelEn : btn.labelIt || btn.labelEn}</span>
                   </button>
@@ -561,7 +561,7 @@ export const ProjectsArchiveClient: React.FC<{
                     onClick={() => handleSubTypeToggle(sub.id)}
                     className={`rounded-lg border px-3.5 py-2 text-[11.5px] font-medium transition-all duration-200 ${
                       isActive
-                        ? 'border-[#014EFC] bg-gradient-to-r from-[#008AE6] via-[#014EFC] to-[#A602F5] text-white font-semibold shadow-sm'
+                        ? 'border-[#0B0B0A] bg-[#0B0B0A] text-white font-semibold shadow-sm'
                         : 'border-[#0B0B0A]/12 bg-[#FAFAFA] text-[#3B3E42] hover:border-[#0B0B0A]/40 hover:bg-white hover:text-[#0B0B0A]'
                     }`}
                   >

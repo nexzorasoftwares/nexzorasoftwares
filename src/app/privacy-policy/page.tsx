@@ -106,15 +106,15 @@ export default function PrivacyPolicyPage() {
         ];
 
   return (
-    <div className="bg-[#05070F] text-white min-h-screen">
+    <div className="bg-[#050505] text-[#F5F5F5] min-h-screen">
       {/* Header Banner */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] pt-32 pb-16 sm:pb-20">
+      <section className="relative overflow-hidden border-b border-white/[0.1] pt-32 pb-16 sm:pb-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 60% 60% at 50% 25%, rgba(1,78,252,0.22) 0%, rgba(166,2,245,0.12) 45%, transparent 75%)',
+              'radial-gradient(ellipse 60% 60% at 50% 25%, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 45%, transparent 75%)',
           }}
         />
 
@@ -124,9 +124,9 @@ export default function PrivacyPolicyPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/30 bg-[#091229]/80 px-3.5 py-1.5 mb-5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
-              <span className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#00D4FF]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1.5 mb-5">
+              <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-white/90">
                 {language === 'en' ? 'NEXZORA SOFTWARES · LEGAL' : 'NEXZORA SOFTWARES · LEGALE'}
               </span>
             </div>
@@ -135,19 +135,19 @@ export default function PrivacyPolicyPage() {
               {language === 'en' ? 'Privacy Policy' : 'Informativa sulla Privacy'}
             </h1>
 
-            <p className="mt-4 max-w-2xl text-[15.5px] sm:text-[17px] leading-[1.68] text-[#B4C0D4]">
+            <p className="mt-4 max-w-2xl text-[15.5px] sm:text-[17px] leading-[1.68] text-[#9A9A9A]">
               {language === 'en'
                 ? 'Nexzora Softwares processes project inquiry and client contact data strictly in accordance with international data protection standards and GDPR.'
                 : 'Nexzora Softwares tratta i dati relativi alle richieste progettuali nel pieno rispetto del Regolamento (UE) 2016/679 (GDPR).'}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-[12px] text-[#8E9BB2]">
-              <span className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-[12px] text-[#9A9A9A]">
+              <span className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5">
                 {language === 'en' ? 'Effective Date: December 2026' : 'Aggiornamento: Dicembre 2026'}
               </span>
               <Link
                 href="/cookie-policy"
-                className="rounded-full border border-[#00D4FF]/25 bg-[#091229]/70 px-3.5 py-1.5 font-semibold text-[#00D4FF] hover:border-[#00D4FF]/60 transition-colors"
+                className="rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1.5 font-semibold text-white hover:border-white/50 transition-colors"
               >
                 {language === 'en' ? 'View Cookie Policy' : 'Vedi Cookie Policy'}
               </Link>
@@ -168,23 +168,23 @@ export default function PrivacyPolicyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="rounded-2xl border border-white/[0.08] bg-[#0A0F1F]/80 p-6 sm:p-8 backdrop-blur-sm hover:border-[#00D4FF]/25 transition-colors"
+                className="rounded-2xl border border-white/[0.1] bg-[#0E0E0E] p-6 sm:p-8 backdrop-blur-sm hover:border-white/30 transition-colors"
               >
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <div className="flex items-center gap-3.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00D4FF]/25 bg-[#091229] text-[#00D4FF]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] text-white">
                       <Icon className="h-4.5 w-4.5" />
                     </span>
                     <h2 className="font-sans text-[19px] sm:text-[22px] font-semibold text-white">
                       {sec.title}
                     </h2>
                   </div>
-                  <span className="font-sans tabular-nums text-[12px] font-bold text-[#00D4FF]/80">
+                  <span className="font-sans tabular-nums text-[12px] font-bold text-[#9A9A9A]">
                     {sec.num}
                   </span>
                 </div>
 
-                <div className="space-y-3 pl-0 sm:pl-[54px] text-[14.5px] sm:text-[15.5px] leading-[1.72] text-[#B4C0D4]">
+                <div className="space-y-3 pl-0 sm:pl-[54px] text-[14.5px] sm:text-[15.5px] leading-[1.72] text-[#B4B4B4]">
                   {sec.paragraphs.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -194,9 +194,9 @@ export default function PrivacyPolicyPage() {
           })}
 
           {/* Contact Desk Card */}
-          <div className="mt-8 rounded-2xl border border-[#00D4FF]/25 bg-gradient-to-br from-[#0A142D]/90 via-[#080C1B]/90 to-[#140826]/80 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="mt-8 rounded-2xl border border-white/15 bg-[#0E0E0E] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#00D4FF]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9A9A9A]">
                 {language === 'en' ? 'DATA PROTECTION DESK' : 'CONTATTO PRIVACY'}
               </p>
               <h3 className="mt-2 text-[20px] sm:text-[22px] font-semibold text-white">
@@ -204,19 +204,19 @@ export default function PrivacyPolicyPage() {
                   ? 'Questions about your privacy or data?'
                   : 'Domande su privacy o dati personali?'}
               </h3>
-              <div className="mt-3 flex flex-wrap items-center gap-4 text-[14px] text-[#DCE4F2]">
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-[14px] text-[#E5E5E5]">
                 <a
                   href="mailto:nexzorasoftwares@gmail.com"
-                  className="inline-flex items-center gap-2 hover:text-[#00D4FF] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
                 >
-                  <Mail className="h-4 w-4 text-[#00D4FF]" />
+                  <Mail className="h-4 w-4 text-white" />
                   <span>nexzorasoftwares@gmail.com</span>
                 </a>
                 <a
                   href="tel:6201069758"
-                  className="inline-flex items-center gap-2 hover:text-[#00D4FF] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
                 >
-                  <Phone className="h-4 w-4 text-[#00D4FF]" />
+                  <Phone className="h-4 w-4 text-white" />
                   <span>+91 62010 69758</span>
                 </a>
               </div>
@@ -224,7 +224,7 @@ export default function PrivacyPolicyPage() {
 
             <Link
               href="/contact"
-              className="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#008AE6] via-[#014EFC] to-[#A602F5] px-7 py-3.5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-white shadow-[0_12px_30px_rgba(1,78,252,0.3)] hover:opacity-95 transition-opacity"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-white border border-white px-7 py-3.5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#050505] hover:bg-[#050505] hover:text-white transition-colors"
             >
               {language === 'en' ? 'Contact Studio' : 'Contatta il Team'}
             </Link>

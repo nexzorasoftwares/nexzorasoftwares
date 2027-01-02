@@ -193,8 +193,8 @@ export const MobileAppsShowcase: React.FC = () => {
                     <span
                       className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors duration-300 ${
                         isActive
-                          ? 'bg-gradient-to-br from-[#008AE6] via-[#014EFC] to-[#A602F5] text-white'
-                          : 'bg-white border border-[#0B0B0A]/10 text-[#0B0B0A] group-hover:bg-[#014EFC]/15'
+                          ? 'bg-white text-[#050505]'
+                          : 'bg-white border border-[#0B0B0A]/10 text-[#0B0B0A] group-hover:bg-[#E5E5E5]'
                       }`}
                     >
                       <Icon className="h-4.5 w-4.5" strokeWidth={1.9} />
@@ -202,7 +202,7 @@ export const MobileAppsShowcase: React.FC = () => {
 
                     <span
                       className={`font-sans tabular-nums text-[11px] font-semibold ${
-                        isActive ? 'text-[#00D4FF]' : 'text-[#0B0B0A]/40'
+                        isActive ? 'text-white' : 'text-[#0B0B0A]/40'
                       }`}
                     >
                       {item.num}

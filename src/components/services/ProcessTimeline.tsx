@@ -153,14 +153,14 @@ export const ProcessTimeline: React.FC = () => {
   return (
     <section
       ref={containerRef}
-      className="relative bg-[#070b08] text-white lg:min-h-[260vh] overflow-x-clip border-t border-white/5"
+      className="relative bg-[#050505] text-white lg:min-h-[260vh] overflow-x-clip border-t border-white/10"
     >
       <div className="relative lg:sticky lg:top-0 lg:min-h-screen flex items-center py-24 sm:py-28">
         {/* Scroll-Tracked Traveling Ambient Radial Spotlight */}
         <motion.div
           aria-hidden="true"
           style={{ top: ambientGlowY }}
-          className="pointer-events-none absolute left-[12%] h-[360px] w-[min(540px,85vw)] rounded-full bg-emerald-500/[0.06] blur-[120px]"
+          className="pointer-events-none absolute left-[12%] h-[360px] w-[min(540px,85vw)] rounded-full bg-white/[0.04] blur-[120px]"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1340px] px-5 sm:px-8">
@@ -207,7 +207,7 @@ export const ProcessTimeline: React.FC = () => {
                         animate={{
                           width: isActive ? 22 : distance === 1 ? 12 : 8,
                           opacity: isActive ? 1 : 0.28,
-                          backgroundColor: isActive ? '#34d399' : '#ffffff',
+                          backgroundColor: '#ffffff',
                         }}
                         transition={SPRING_EASE}
                         className="block h-[1.5px] rounded-full"
@@ -216,7 +216,7 @@ export const ProcessTimeline: React.FC = () => {
                         animate={{
                           opacity: rowOpacity,
                           x: isActive ? 3 : 0,
-                          color: isActive ? '#ffffff' : '#6c7771',
+                          color: isActive ? '#ffffff' : '#737373',
                         }}
                         transition={SPRING_EASE}
                         className="text-[22px] sm:text-[26px] font-light tabular-nums"
@@ -232,7 +232,7 @@ export const ProcessTimeline: React.FC = () => {
                           layoutId="process-phase-glow"
                           transition={SPRING_EASE}
                           aria-hidden="true"
-                          className="pointer-events-none absolute -inset-x-6 -inset-y-2 rounded-full bg-emerald-400/10 blur-xl"
+                          className="pointer-events-none absolute -inset-x-6 -inset-y-2 rounded-full bg-white/[0.08] blur-xl"
                         />
                       )}
 
@@ -242,9 +242,9 @@ export const ProcessTimeline: React.FC = () => {
                             x: waveOffset,
                             scale: isActive ? 1.03 : 1,
                             opacity: rowOpacity,
-                            color: isActive ? '#ffffff' : '#7b8780',
+                            color: isActive ? '#ffffff' : '#8A8A8A',
                             textShadow: isActive
-                              ? '0 0 28px rgba(52,211,153,0.28)'
+                              ? '0 0 28px rgba(255,255,255,0.22)'
                               : '0 0 0px rgba(0,0,0,0)',
                           }}
                           transition={SPRING_EASE}
@@ -260,7 +260,7 @@ export const ProcessTimeline: React.FC = () => {
                             transition={SOFT_SPRING}
                             style={{ x: waveOffset }}
                             aria-hidden="true"
-                            className="block mt-1.5 h-[1.5px] w-24 rounded-full bg-gradient-to-r from-emerald-400 via-[#f8f4ee]/80 to-transparent"
+                            className="block mt-1.5 h-[1.5px] w-24 rounded-full bg-gradient-to-r from-white via-white/70 to-transparent"
                           />
                         )}
                       </div>
@@ -273,15 +273,15 @@ export const ProcessTimeline: React.FC = () => {
             {/* Right Column: Kinetic Glass Telemetry Card */}
             <div className="lg:col-span-4 lg:pl-2">
               <div
-                className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0e1a13]/85 via-[#090e0b]/95 to-black/95 p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+                className="relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#141414]/95 via-[#0B0B0B]/95 to-black/95 p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.6)] backdrop-blur-xl"
                 style={{ perspective: '1000px' }}
               >
                 {/* Top Spring-Animated Progress Track + Traveling Shimmer */}
-                <div className="absolute inset-x-0 top-0 h-[2px] bg-white/5">
+                <div className="absolute inset-x-0 top-0 h-[2px] bg-white/10">
                   <motion.div
                     animate={{ width: `${progressPercent}%` }}
                     transition={SOFT_SPRING}
-                    className="relative h-full bg-gradient-to-r from-emerald-400/70 via-emerald-300 to-[#f8f4ee] overflow-hidden"
+                    className="relative h-full bg-gradient-to-r from-white/70 via-white to-white overflow-hidden"
                   >
                     <motion.span
                       animate={{ x: ['-100%', '200%'] }}
@@ -292,9 +292,9 @@ export const ProcessTimeline: React.FC = () => {
                 </div>
 
                 {/* Animated Odometer Step Counter + Active Label */}
-                <div className="flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.2em] text-[#8c9690] mb-4 tabular-nums">
+                <div className="flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.2em] text-[#9A9A9A] mb-4 tabular-nums">
                   <div className="inline-flex items-center gap-1.5 overflow-hidden">
-                    <Sparkles size={11} className="text-emerald-400 shrink-0" />
+                    <Sparkles size={11} className="text-white shrink-0" />
                     <div className="relative h-4 w-5 overflow-hidden text-white font-medium">
                       <AnimatePresence mode="wait" custom={direction}>
                         <motion.span
@@ -333,7 +333,7 @@ export const ProcessTimeline: React.FC = () => {
                         animate={{
                           height: isNeedle ? 22 : isNear ? 13 : i % 5 === 0 ? 10 : 5,
                           opacity: isNeedle ? 1 : isNear ? 0.68 : i % 5 === 0 ? 0.38 : 0.16,
-                          backgroundColor: isNeedle ? '#34d399' : '#ffffff',
+                          backgroundColor: '#ffffff',
                           scaleY: isNeedle ? 1.1 : 1,
                         }}
                         transition={SPRING_EASE}
@@ -355,11 +355,11 @@ export const ProcessTimeline: React.FC = () => {
                       exit="exit"
                       transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-emerald-300/80 mb-2">
+                      <p className="text-[11px] uppercase tracking-[0.18em] text-[#9A9A9A] mb-2">
                         {language === 'en' ? 'Phase' : 'Fase'} {activeStep.num} — {activeStep.title}
                       </p>
 
-                      <p className="text-[15px] leading-[1.72] text-[#dce2de] font-light">
+                      <p className="text-[15px] leading-[1.72] text-[#E5E5E5] font-light">
                         {activeStep.desc}
                       </p>
 
@@ -375,7 +375,7 @@ export const ProcessTimeline: React.FC = () => {
                               delay: 0.08 + tagIdx * 0.055,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] tracking-[0.04em] text-[#b9c4bd]"
+                            className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] tracking-[0.04em] text-[#D4D4D4]"
                           >
                             {tag}
                           </motion.span>
@@ -401,7 +401,7 @@ export const ProcessTimeline: React.FC = () => {
                           <motion.span
                             animate={{
                               width: active ? 18 : 5,
-                              backgroundColor: active ? '#34d399' : 'rgba(255,255,255,0.22)',
+                              backgroundColor: active ? '#ffffff' : 'rgba(255,255,255,0.22)',
                             }}
                             transition={SOFT_SPRING}
                             className="block h-1.5 rounded-full"
@@ -417,7 +417,7 @@ export const ProcessTimeline: React.FC = () => {
                       onClick={() => handleStepClick(activeIndex - 1)}
                       disabled={activeIndex === 0}
                       aria-label="Previous phase"
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-emerald-400/60 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-white/60 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
                     >
                       <ChevronLeft size={14} />
                     </button>
@@ -426,7 +426,7 @@ export const ProcessTimeline: React.FC = () => {
                       onClick={() => handleStepClick(activeIndex + 1)}
                       disabled={activeIndex === steps.length - 1}
                       aria-label="Next phase"
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-emerald-400/60 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-white/60 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
                     >
                       <ChevronRight size={14} />
                     </button>

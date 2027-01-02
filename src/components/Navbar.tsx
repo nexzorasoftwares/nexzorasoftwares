@@ -159,22 +159,22 @@ export const Navbar: React.FC = () => {
                           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                           className="absolute left-0 top-full pt-3.5 z-50"
                         >
-                          <div className="w-[310px] rounded-2xl bg-white p-2.5 text-[#141210] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-black/5">
+                          <div className="w-[310px] rounded-2xl bg-white p-2.5 text-[#0B0B0A] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-1 ring-black/5">
                             {SERVICE_DROPDOWN_ITEMS.map((sub) => (
                               <Link
                                 key={sub.id}
                                 href={sub.href}
                                 onClick={() => setServicesOpen(false)}
-                                className="group flex items-center gap-3.5 rounded-xl px-2.5 py-2.5 transition-colors duration-150 hover:bg-[#F2F1EF]"
+                                className="group flex items-center gap-3.5 rounded-xl px-2.5 py-2.5 transition-colors duration-150 hover:bg-[#F5F5F5]"
                               >
-                                <div className="h-11 w-16 shrink-0 overflow-hidden rounded-lg border border-black/10 bg-[#f5f4f2]">
+                                <div className="h-11 w-16 shrink-0 overflow-hidden rounded-lg border border-black/10 bg-[#F5F5F5]">
                                   <img
                                     src={sub.image}
                                     alt={language === 'en' ? sub.labelEn : sub.labelIt}
                                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                   />
                                 </div>
-                                <span className="text-[14.5px] font-medium text-[#181512] group-hover:text-black">
+                                <span className="text-[14.5px] font-medium text-[#171717] group-hover:text-black">
                                   {language === 'en' ? sub.labelEn : sub.labelIt}
                                 </span>
                               </Link>
@@ -208,8 +208,8 @@ export const Navbar: React.FC = () => {
               href="/contact"
               className={`rounded-[3px] border px-5 py-2 text-[12px] font-medium tracking-[0.12em] uppercase transition-all ${
                 pathname === '/contact'
-                  ? 'border-[#f0eae0] bg-[#f0eae0] text-[#0d0c0b]'
-                  : 'border-white/25 bg-white/[0.04] text-[#f5efe6] hover:bg-white hover:text-[#0d0c0b]'
+                  ? 'border-white bg-white text-[#050505]'
+                  : 'border-white/25 bg-white/[0.04] text-[#F5F5F5] hover:bg-white hover:text-[#050505]'
               }`}
             >
               {t.contact}
@@ -234,7 +234,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-4 top-[68px] z-50 max-h-[calc(100vh-84px)] overflow-y-auto rounded-md border border-white/15 bg-[#12100e]/95 p-6 backdrop-blur-lg shadow-2xl md:hidden"
+            className="fixed inset-x-4 top-[68px] z-50 max-h-[calc(100vh-84px)] overflow-y-auto rounded-md border border-white/15 bg-[#0A0A0A]/95 p-6 backdrop-blur-lg shadow-2xl md:hidden"
           >
             <div className="flex flex-col gap-4">
               {links.map((item) => {
@@ -246,7 +246,7 @@ export const Navbar: React.FC = () => {
                           href={item.href}
                           onClick={() => setMobileOpen(false)}
                           className={`text-left text-base tracking-wide ${
-                            isActive(item.href) ? 'text-white font-medium' : 'text-[#9a938b]'
+                            isActive(item.href) ? 'text-white font-medium' : 'text-[#9A9A9A]'
                           }`}
                         >
                           {item.label}
@@ -255,7 +255,7 @@ export const Navbar: React.FC = () => {
                           type="button"
                           onClick={() => setMobileServicesOpen((prev) => !prev)}
                           aria-label="Toggle Services Submenu"
-                          className="p-1 text-[#9a938b] hover:text-white"
+                          className="p-1 text-[#9A9A9A] hover:text-white"
                         >
                           <ChevronDown
                             className={`h-4 w-4 transition-transform duration-200 ${
@@ -282,14 +282,14 @@ export const Navbar: React.FC = () => {
                                   setMobileServicesOpen(false);
                                   setMobileOpen(false);
                                 }}
-                                className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-[#F2F1EF]"
+                                className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-[#F5F5F5]"
                               >
                                 <img
                                   src={sub.image}
                                   alt={language === 'en' ? sub.labelEn : sub.labelIt}
                                   className="h-9 w-12 shrink-0 rounded-md object-cover border border-black/10"
                                 />
-                                <span className="text-[13.5px] font-medium text-[#181512]">
+                                <span className="text-[13.5px] font-medium text-[#171717]">
                                   {language === 'en' ? sub.labelEn : sub.labelIt}
                                 </span>
                               </Link>
@@ -307,7 +307,7 @@ export const Navbar: React.FC = () => {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={`text-left text-base tracking-wide ${
-                      isActive(item.href) ? 'text-white font-medium' : 'text-[#9a938b]'
+                      isActive(item.href) ? 'text-white font-medium' : 'text-[#9A9A9A]'
                     }`}
                   >
                     {item.label}
@@ -319,7 +319,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-[3px] border border-white/30 bg-[#f0eae0] text-[#111] px-4 py-2 text-xs font-medium tracking-[0.12em]"
+                  className="rounded-[3px] border border-white/30 bg-white text-[#050505] px-4 py-2 text-xs font-medium tracking-[0.12em] hover:bg-[#E5E5E5] transition-colors"
                 >
                   {t.contact}
                 </Link>

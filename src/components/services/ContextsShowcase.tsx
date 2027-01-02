@@ -175,7 +175,7 @@ export const ContextsShowcase: React.FC = () => {
               style={webMotion.right}
               className="lg:col-span-5 will-change-transform"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00D4FF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
                 {language === 'en' ? 'WEB & DIGITAL PLATFORMS' : 'PIATTAFORME WEB & DIGITALI'}
               </p>
 
@@ -185,14 +185,14 @@ export const ContextsShowcase: React.FC = () => {
                   : 'Siti Web Progettati per Convertire e Scalare'}
               </h3>
 
-              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#D0D7DC] font-light">
+              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#9A9A9A] font-light">
                 {t.atelierBannerText}
               </p>
 
               <div className="mt-7">
                 <Link
                   href="/services/web-development"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-[#00D4FF] hover:bg-gradient-to-r hover:from-[#008AE6] hover:via-[#014EFC] hover:to-[#A602F5] hover:text-white"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-[#050505]"
                 >
                   <span>
                     {language === 'en' ? 'Explore Web Development' : 'Scopri Sviluppo Web'}
@@ -212,7 +212,7 @@ export const ContextsShowcase: React.FC = () => {
               style={mobileMotion.left}
               className="lg:col-span-5 order-2 lg:order-1 will-change-transform"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00D4FF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
                 {language === 'en' ? 'MOBILE APPS & NATIVE EXPERIENCES' : 'APP MOBILE & ESPERIENZE NATIVE'}
               </p>
 
@@ -222,7 +222,7 @@ export const ContextsShowcase: React.FC = () => {
                   : 'App Mobile Progettate per l’Uso Quotidiano'}
               </h3>
 
-              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#D0D7DC] font-light">
+              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#9A9A9A] font-light">
                 {language === 'en'
                   ? 'From native iOS and Android builds to AI-assisted workflows and real-time fintech dashboards, we craft tactile mobile experiences users love.'
                   : 'Dalle app native iOS e Android ai flussi assistiti da AI e dashboard fintech in tempo reale, realizziamo esperienze mobile fluide e intuitive.'}
@@ -231,7 +231,7 @@ export const ContextsShowcase: React.FC = () => {
               <div className="mt-7">
                 <Link
                   href="/services/mobile-apps"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-[#00D4FF] hover:bg-gradient-to-r hover:from-[#008AE6] hover:via-[#014EFC] hover:to-[#A602F5] hover:text-white"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-[#050505]"
                 >
                   <span>
                     {language === 'en' ? 'Explore Mobile Apps' : 'Scopri App Mobile'}
@@ -275,7 +275,7 @@ export const ContextsShowcase: React.FC = () => {
               style={aiMotion.right}
               className="lg:col-span-5 will-change-transform"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00D4FF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
                 {language === 'en' ? 'AI & INTELLIGENT AUTOMATION' : 'AI & AUTOMAZIONE INTELLIGENTE'}
               </p>
 
@@ -285,7 +285,7 @@ export const ContextsShowcase: React.FC = () => {
                   : 'Sistemi AI Progettati per Operazioni Reali'}
               </h3>
 
-              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#D0D7DC] font-light">
+              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#9A9A9A] font-light">
                 {language === 'en'
                   ? 'We integrate production LLM pipelines, smart workflow routing, and real-time telemetry to automate complex operations with measurable accuracy.'
                   : 'Integriamo pipeline LLM in produzione, routing intelligente dei flussi e telemetria in tempo reale per automatizzare processi complessi con precisione misurabile.'}
@@ -294,7 +294,7 @@ export const ContextsShowcase: React.FC = () => {
               <div className="mt-7">
                 <Link
                   href="/services/ai-automation"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-[#00D4FF] hover:bg-gradient-to-r hover:from-[#008AE6] hover:via-[#014EFC] hover:to-[#A602F5] hover:text-white"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-[#050505]"
                 >
                   <span>
                     {language === 'en' ? 'Explore AI & Automation' : 'Scopri AI & Automazione'}
@@ -314,7 +314,7 @@ export const ContextsShowcase: React.FC = () => {
               style={softwareMotion.left}
               className="lg:col-span-5 order-2 lg:order-1 will-change-transform"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00D4FF]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
                 {language === 'en' ? 'CUSTOM SOFTWARE & CLOUD' : 'SOFTWARE SU MISURA & CLOUD'}
               </p>
 
@@ -324,7 +324,7 @@ export const ContextsShowcase: React.FC = () => {
                   : 'Architetture Software Solide Progettate per Durare'}
               </h3>
 
-              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#D0D7DC] font-light">
+              <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#9A9A9A] font-light">
                 {language === 'en'
                   ? 'From modular microservices and enterprise ERPs to automated CI/CD release pipelines, we engineer mission-critical systems for 99.99% reliability.'
                   : 'Dai microservizi modulari ed ERP aziendali alle pipeline CI/CD automatizzate, progettiamo sistemi mission-critical con affidabilità al 99,99%.'}
@@ -333,7 +333,7 @@ export const ContextsShowcase: React.FC = () => {
               <div className="mt-7">
                 <Link
                   href="/services/software-development"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-[#00D4FF] hover:bg-gradient-to-r hover:from-[#008AE6] hover:via-[#014EFC] hover:to-[#A602F5] hover:text-white"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-[#050505]"
                 >
                   <span>
                     {language === 'en'
@@ -360,7 +360,7 @@ export const ContextsShowcase: React.FC = () => {
       </section>
 
       {/* Arch-Framed Split Editorial Showcase with Scroll Curtain Wipe */}
-      <section className="bg-[#FAF7F3] text-[#141210] py-20 sm:py-28 overflow-x-clip">
+      <section className="bg-[#FAFAFA] text-[#0B0B0A] py-20 sm:py-28 overflow-x-clip">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
           {/* Editorial Header Row */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end pb-12 sm:pb-16">

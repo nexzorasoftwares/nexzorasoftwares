@@ -124,7 +124,7 @@ gtag('js', new Date());`,
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans bg-[#080808] text-[#F5EFE6] antialiased selection:bg-[#C49A6C]/30 selection:text-white min-h-screen flex flex-col">
+      <body className="font-sans bg-[#050505] text-[#F5F5F5] antialiased selection:bg-white/20 selection:text-white min-h-screen flex flex-col">
         <LanguageProvider>
           <Navbar />
           <div className="flex-1">{children}</div>

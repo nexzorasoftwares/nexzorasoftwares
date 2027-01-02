@@ -23,14 +23,14 @@ export const DeeplyItalianBanner: React.FC = () => {
         };
 
   return (
-    <section className="relative min-h-[620px] sm:min-h-[720px] w-full overflow-hidden bg-[#121412] text-white flex items-center py-24 sm:py-32">
+    <section className="relative min-h-[620px] sm:min-h-[720px] w-full overflow-hidden bg-[#050505] text-white flex items-center py-24 sm:py-32">
       <div className="absolute inset-0">
         <img
           src="https://ik.imagekit.io/9nkmdolzh/md-softwares/images/software/architect-studio.jpg"
           alt="Principal software architect at work"
           className="h-full w-full object-cover object-left md:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-[#111311]/70 to-[#141614]/95" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-[#0A0A0A]/70 to-[#050505]/95" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8">
@@ -47,7 +47,7 @@ export const DeeplyItalianBanner: React.FC = () => {
               <span className="block">{copy.title2}</span>
             </h2>
 
-            <div className="mt-10 lg:pl-20 space-y-6 text-[17px] sm:text-[18.5px] leading-[1.72] text-[#ddd7cf] font-light max-w-[540px]">
+            <div className="mt-10 lg:pl-20 space-y-6 text-[17px] sm:text-[18.5px] leading-[1.72] text-[#D4D4D4] font-light max-w-[540px]">
               <p>{copy.p1}</p>
               <p>{copy.p3}</p>
             </div>

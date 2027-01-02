@@ -205,7 +205,7 @@ export const VideoShowcaseSection: React.FC = () => {
               {/* Diagonal Brand Corner Overlay With Nexzora Logo */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 right-0 z-10 h-[44%] w-[42%] bg-[#070B1E]"
+                className="pointer-events-none absolute bottom-0 right-0 z-10 h-[44%] w-[42%] bg-[#050505]"
                 style={{
                   clipPath: 'polygon(100% 0, 100% 100%, 0 100%)',
                 }}

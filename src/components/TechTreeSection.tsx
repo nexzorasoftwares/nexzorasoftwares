@@ -165,7 +165,7 @@ export const TechTreeSection: React.FC = () => {
               className="space-y-6"
             >
               <div className="inline-flex items-center gap-2.5 rounded-full border border-[#0B0B0A]/12 bg-[#FAFAFA] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0B0B0A]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#014EFC]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0B0B0A]" />
                 <span>
                   {language === 'en' ? 'TECHNOLOGY STACK' : 'STACK TECNOLOGICO'}
                 </span>

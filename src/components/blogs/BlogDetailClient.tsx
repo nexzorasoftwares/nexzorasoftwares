@@ -52,7 +52,7 @@ export const BlogDetailClient: React.FC<{
             >
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B0B0A] px-3.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
                   <span>{language === 'en' ? post.category : post.categoryIt}</span>
                 </span>
 
@@ -76,7 +76,7 @@ export const BlogDetailClient: React.FC<{
               </p>
 
               <div className="mt-7 flex items-center gap-3.5 border-y border-[#0B0B0A]/10 py-4">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B0B0A] text-[#00D4FF]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0B0B0A] text-white">
                   <User className="w-4 h-4" />
                 </span>
                 <div>

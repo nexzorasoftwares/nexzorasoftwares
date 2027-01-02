@@ -197,7 +197,7 @@ export const FourPillarsSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#FBF9F6] text-[#0B0B0A] py-24 sm:py-32 border-t border-[#efe9e0] overflow-x-clip"
+      className="relative bg-[#FAFAFA] text-[#0B0B0A] py-24 sm:py-32 border-t border-[#E5E5E5] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         {/* Asymmetric Editorial Top Row */}
@@ -213,7 +213,7 @@ export const FourPillarsSection: React.FC = () => {
               <span className="block">
                 {language === 'en' ? 'Four pillars,' : 'Quattro pilastri,'}
               </span>
-              <span className="block font-normal italic text-[#1C1B1A]">
+              <span className="block font-normal italic text-[#262626]">
                 {language === 'en' ? 'one house' : 'una sola casa'}
               </span>
             </h2>
@@ -226,7 +226,7 @@ export const FourPillarsSection: React.FC = () => {
             transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 lg:col-start-8 lg:pt-3"
           >
-            <p className="text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#2E2D2B]">
+            <p className="text-[15.5px] sm:text-[16.5px] leading-[1.65] text-[#404040]">
               {language === 'en'
                 ? 'From custom websites and e-commerce stores to mobile apps, SaaS platforms, and AI systems—one senior team handles design, engineering, and launch without friction.'
                 : 'Dai siti web ed e-commerce alle app mobile, piattaforme SaaS e sistemi AI: un unico team senior gestisce design, sviluppo e rilascio senza attriti.'}
