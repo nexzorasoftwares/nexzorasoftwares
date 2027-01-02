@@ -139,11 +139,9 @@ export const Hero: React.FC = () => {
   const headlineWrapRef = useRef<HTMLDivElement | null>(null);
   const bodyBlockRef = useRef<HTMLDivElement | null>(null);
   const navBarRef = useRef<HTMLElement | null>(null);
-  const bottomRowRef = useRef<HTMLDivElement | null>(null);
   const loaderOverlayRef = useRef<HTMLDivElement | null>(null);
   const loaderLineRef = useRef<HTMLDivElement | null>(null);
   const scrollDarkenRef = useRef<HTMLDivElement | null>(null);
-  const scrollLineRef = useRef<HTMLSpanElement | null>(null);
   const cursorRingRef = useRef<HTMLDivElement | null>(null);
   const primaryBtnRef = useRef<HTMLAnchorElement | null>(null);
   const secondaryBtnRef = useRef<HTMLAnchorElement | null>(null);
@@ -304,7 +302,6 @@ export const Hero: React.FC = () => {
         if (headlineLines) gsap.set(headlineLines, { yPercent: 0, opacity: 1 });
         if (bodyBlockRef.current) gsap.set(bodyBlockRef.current, { y: 0, opacity: 1 });
         if (navBarRef.current) gsap.set(navBarRef.current, { opacity: 1 });
-        if (bottomRowRef.current) gsap.set(bottomRowRef.current, { opacity: 1 });
         return;
       }
 
@@ -324,7 +321,6 @@ export const Hero: React.FC = () => {
         if (headlineLines) gsap.set(headlineLines, { yPercent: 0, opacity: 1 });
         if (bodyBlockRef.current) gsap.set(bodyBlockRef.current, { y: 0, opacity: 1 });
         if (navBarRef.current) gsap.set(navBarRef.current, { opacity: 1 });
-        if (bottomRowRef.current) gsap.set(bottomRowRef.current, { opacity: 1 });
       } else {
         try {
           sessionStorage.setItem('nxz_hero_intro_played', '1');
@@ -340,7 +336,6 @@ export const Hero: React.FC = () => {
         if (headlineLines) gsap.set(headlineLines, { yPercent: 110, opacity: 1 });
         if (bodyBlockRef.current) gsap.set(bodyBlockRef.current, { y: 24, opacity: 0 });
         if (navBarRef.current) gsap.set(navBarRef.current, { opacity: 0 });
-        if (bottomRowRef.current) gsap.set(bottomRowRef.current, { opacity: 0 });
 
         const tl = gsap.timeline({
           defaults: { ease: 'expo.out' },
@@ -415,33 +410,10 @@ export const Hero: React.FC = () => {
           );
         }
 
-        // 2.1s: Navigation & bottom row appear
+        // 2.1s: Navigation appears
         if (navBarRef.current) {
           tl.to(navBarRef.current, { opacity: 1, duration: 0.7, ease: 'expo.out' }, 2.1);
         }
-        if (bottomRowRef.current) {
-          tl.to(
-            bottomRowRef.current,
-            { opacity: 1, duration: 0.7, ease: 'expo.out' },
-            2.1
-          );
-        }
-      }
-
-      // Animated vertical line on scroll indicator (sine.inOut)
-      if (scrollLineRef.current) {
-        gsap.fromTo(
-          scrollLineRef.current,
-          { scaleY: 0.25, transformOrigin: 'top center', opacity: 0.35 },
-          {
-            scaleY: 1,
-            opacity: 1,
-            duration: 1.4,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-          }
-        );
       }
 
       // Scroll-driven motion & pinning on tablet/desktop (disabled on mobile & reduced motion)
@@ -461,11 +433,6 @@ export const Hero: React.FC = () => {
               gsap.set(contentRef.current, {
                 y: -p * 72,
                 opacity: Math.max(0, 1 - p * 1.35),
-              });
-            }
-            if (bottomRowRef.current) {
-              gsap.set(bottomRowRef.current, {
-                opacity: Math.max(0, 1 - p * 2.2),
               });
             }
             if (scrollDarkenRef.current) {
@@ -734,27 +701,6 @@ export const Hero: React.FC = () => {
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Scroll Indicator */}
-        <div
-          ref={bottomRowRef}
-          className="hidden sm:flex items-center justify-end pointer-events-auto"
-        >
-          <div aria-hidden="true" className="flex items-center gap-3 shrink-0">
-            <span
-              style={{ fontFamily: FONT_MONO }}
-              className="text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A]"
-            >
-              {HERO_CONTENT.scrollLabel}
-            </span>
-            <span className="relative h-6 w-px bg-[rgba(255,255,255,0.16)] overflow-hidden">
-              <span
-                ref={scrollLineRef}
-                className="block h-full w-full bg-[#F5F5F5]"
-              />
-            </span>
           </div>
         </div>
       </div>
